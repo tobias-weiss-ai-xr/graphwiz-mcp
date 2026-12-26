@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect a harness to GraphWiz MCP</title>
+<style>
+  body { margin: 0; padding: 0 1.25rem 4rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #16202c; background: #fbfcfd; }
+  header, main, footer { max-width: 62rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1rem; border-bottom: 1px solid #dde3ea; }
+  h1 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+  .sub { color: #4b5b6b; margin: 0 0 1.25rem; }
+  nav a { margin-right: 1.1rem; color: #11507a; text-decoration: none; font-size: 0.95rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; }
+  h3 { font-size: 1.02rem; margin: 1.5rem 0 0.4rem; }
+  table { border-collapse: collapse; width: 90%; max-width: 46rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+  th { background: #f1f5f8; font-weight: 600; }
+  pre { background: #16202c; color: #eef2f6; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  p code, li code, td code { background: #eef2f6; color: #16202c; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+  ol, ul { padding-left: 1.4rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Connect a harness</h1>
+  <p class="sub">One endpoint, one header, one key. Pick your harness, paste the config, and call a tool.</p>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="connect.html">Connect</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="trust.html">Trust</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Quickstart</h2>
+  <ol>
+    <li>Get a key. GraphWiz keys look like <code>gw_live_YOUR_KEY</code>.</li>
+    <li>Add the server to your harness with the JSON config below.</li>
+    <li>Call any tool in your cut. Every response carries a receipt envelope.</li>
+  </ol>
+
+  <h3>Direct streamable-HTTP config</h3>
+  <p>Use this when your harness lets you set custom headers on a remote MCP server.</p>
+  <pre><code>{
+  "mcpServers": {
+    "graphwiz": {
+      "type": "http",
+      "url": "https://graphwiz.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer gw_live_YOUR_KEY"
+      }
+    }
+  }
+}</code></pre>
+
+  <h3>Shim config for harnesses without header support</h3>
+  <p>Some harnesses cannot attach headers to a remote server. Those use the <code>mcp-remote</code> shim, which forwards the header for you.</p>
+  <pre><code>{
+  "mcpServers": {
+    "graphwiz": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://graphwiz.ai/mcp",
+        "--header",
+        "Authorization: Bearer gw_live_YOUR_KEY"
+      ]
+    }
+  }
+}</code></pre>
+
+  <h3>Auth rules</h3>
+  <ul>
+    <li>Header only: <code>Authorization: Bearer gw_live_YOUR_KEY</code> on every request.</li>
+    <li>Keys are never accepted in URLs. Never place a key in a query string.</li>
+    <li>The alias host <code>https://mcp.graphwiz.ai</code> works the same way as <code>https://graphwiz.ai/mcp</code>.</li>
+  </ul>
+
+  <h2>Harness matrix</h2>
+  <table>
+    <tr><th>Harness</th><th>Config style</th><th>Connection</th></tr>
+    <tr><td>Claude Desktop</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>Claude Code</td><td>CLI command</td><td>direct headers</td></tr>
+    <tr><td>Cursor</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>Windsurf</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>Cline</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>VS Code with Copilot</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>Zed</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>Goose</td><td>YAML</td><td>direct headers</td></tr>
+    <tr><td>Gemini CLI</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>Codex</td><td>TOML</td><td>direct headers</td></tr>
+    <tr><td>Pi</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>OpenCode</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>Any other harness</td><td>JSON via shim</td><td><code>mcp-remote</code></td></tr>
+  </table>
+  <p>Per-harness setup pages live in the GitHub repository under the harnesses directory. Read the page that matches your client for the exact file location and reload step.</p>
+
+  <h2>Check the connection</h2>
+  <p>After reloading, ask your client to call <code>web_search</code> with a short query. A working connection returns results plus a receipt envelope with <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, and <code>upstream_receipt</code>. If the tool list is empty, the facet is probably not part of your current cut; see <a href="pricing.html">Pricing</a>.</p>
+</main>
+
+<footer>
+  <p>Support: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>. Docs: docs.graphwiz.ai.</p>
+</footer>
+</body>
+</html>

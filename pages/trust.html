@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphWiz MCP trust: every verdict has a receipt</title>
+<style>
+  body { margin: 0; padding: 0 1.25rem 4rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #16202c; background: #fbfcfd; }
+  header, main, footer { max-width: 62rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1rem; border-bottom: 1px solid #dde3ea; }
+  h1 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+  .slogan { font-size: 1.15rem; color: #11507a; margin: 0 0 0.6rem; }
+  .sub { color: #4b5b6b; margin: 0 0 1.25rem; }
+  nav a { margin-right: 1.1rem; color: #11507a; text-decoration: none; font-size: 0.95rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; }
+  table { border-collapse: collapse; width: 90%; max-width: 48rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+  th { background: #f1f5f8; font-weight: 600; }
+  pre { background: #16202c; color: #eef2f6; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  p code, li code, td code { background: #eef2f6; color: #16202c; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+  ol, ul { padding-left: 1.4rem; }
+  .note { background: #f1f5f8; border-left: 3px solid #11507a; padding: 0.75rem 1rem; margin: 1.25rem 0; font-size: 0.95rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <p class="slogan">Every verdict has a receipt.</p>
+  <h1>Trust and receipts</h1>
+  <p class="sub">Every tool call returns a receipt envelope next to its result. There is no receipts mode to enable and no second endpoint to call.</p>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="connect.html">Connect</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="trust.html">Trust</a>
+  </nav>
+</header>
+
+<main>
+  <h2>How the receipts work</h2>
+  <ol>
+    <li><strong>The receipt ships with the answer.</strong> Result and envelope arrive in one response, so the receipt cannot be lost between steps.</li>
+    <li><strong>The envelope names the upstream source.</strong> <code>upstream_receipt</code> points at the provider-side fetch that produced the data, so a reader can follow the chain past our edge and check the claim at the source.</li>
+    <li><strong>The format never varies.</strong> One shape for search hits, graph lookups, advisory records, feed deltas, and exploitability statements. A pipeline parses one schema, not one per tool.</li>
+  </ol>
+
+  <h2>What the envelope contains</h2>
+  <pre><code>{
+  "key_id": "gw_live_YOUR_KEY",
+  "facet": "knowledge",
+  "tool": "cve_lookup",
+  "took_ms": 268,
+  "ts": "2026-01-04T09:12:31Z",
+  "upstream_receipt": "rcpt_01HZX9K2Q7"
+}</code></pre>
+  <table>
+    <tr><th>Field</th><th>Meaning</th></tr>
+    <tr><td><code>key_id</code></td><td>Which key made the call. A short, non-secret identifier, never the full key.</td></tr>
+    <tr><td><code>facet</code></td><td>The facet that served the call, for example <code>search</code> or <code>knowledge</code>.</td></tr>
+    <tr><td><code>tool</code></td><td>The tool that produced the result.</td></tr>
+    <tr><td><code>took_ms</code></td><td>Wall-clock duration in milliseconds.</td></tr>
+    <tr><td><code>ts</code></td><td>UTC timestamp, ISO 8601.</td></tr>
+    <tr><td><code>upstream_receipt</code></td><td>Provider-side reference for the underlying data fetch.</td></tr>
+  </table>
+  <p>The envelope carries no prompt text and no API key, so it can be stored, attached to a report, or handed to a reviewer without redaction.</p>
+
+  <h2>Live provider receipts</h2>
+  <p>Live provider receipts are published at <a href="https://graphwiz.ai/receipts">https://graphwiz.ai/receipts</a>. Given an <code>upstream_receipt</code> from your own response, you can find the matching entry there and confirm that the data really was fetched at the time your call reports.</p>
+
+  <h2>Why this matters for audit evidence</h2>
+  <p>An audit asks a narrow question: for this decision, what did you know, when did you know it, and can you show it. A prose citation answers the first part and leaves the rest to memory. Receipts answer all three, with attribution from <code>key_id</code>, timing from <code>ts</code> and <code>took_ms</code>, and provenance from <code>upstream_receipt</code>.</p>
+  <table>
+    <tr><th>Situation</th><th>What the receipt gives you</th></tr>
+    <tr><td>A vulnerability verdict is challenged</td><td>The advisory lookup, its timestamp, and the provider receipt behind it.</td></tr>
+    <tr><td>A feed delta looks incomplete</td><td>The time boundary in <code>ts</code> and the provider entry for each item.</td></tr>
+    <tr><td>A cost review asks what a key did</td><td>Calls attributed to <code>key_id</code>, faceted by <code>facet</code> and <code>tool</code>.</td></tr>
+    <tr><td>A rebuild needs the same inputs</td><td>A timestamped list of the exact fetches to repeat.</td></tr>
+  </table>
+
+  <h2>Limits, stated plainly</h2>
+  <ul>
+    <li>A receipt proves the call happened and names the upstream fetch. It does not, by itself, prove the upstream data was correct.</li>
+    <li>Receipts do not replace your own review of a verdict. They make a review cheap, they do not remove it.</li>
+    <li><code>upstream_receipt</code> identifiers are references, not signed documents.</li>
+  </ul>
+
+  <div class="note">
+    Receipts tie a verdict to a fetched source. For the tool list per facet see <a href="index.html">Overview</a>, for facet bundles see <a href="pricing.html">Pricing</a>.
+  </div>
+</main>
+
+<footer>
+  <p>Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>. Docs: docs.graphwiz.ai. Support: open an issue on GitHub.</p>
+</footer>
+</body>
+</html>

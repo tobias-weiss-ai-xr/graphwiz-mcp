@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphWiz MCP: one endpoint, four facets, every verdict has a receipt</title>
+<style>
+  body { margin: 0; padding: 0 1.25rem 4rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #16202c; background: #fbfcfd; }
+  header, main, footer { max-width: 62rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1rem; border-bottom: 1px solid #dde3ea; }
+  .slogan { font-size: 2rem; font-weight: 650; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+  .sub { color: #4b5b6b; margin: 0 0 1.25rem; font-size: 1.05rem; }
+  nav a { margin-right: 1.1rem; color: #11507a; text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { text-decoration: underline; }
+  h2 { font-size: 1.3rem; margin: 2.25rem 0 0.75rem; }
+  table { border-collapse: collapse; width: 90%; max-width: 46rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+  th { background: #f1f5f8; font-weight: 600; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; background: #eef2f6; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  .cta { display: inline-block; margin: 1.25rem 1rem 0 0; padding: 0.6rem 1.1rem; background: #11507a; color: #fff; text-decoration: none; border-radius: 5px; font-size: 0.95rem; }
+  .cta.secondary { background: #fff; color: #11507a; border: 1px solid #11507a; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <p class="slogan">Every verdict has a receipt.</p>
+  <p class="sub">GraphWiz MCP is one streamable-HTTP endpoint with four combinable facets: Search, Knowledge, Intel Feeds, and Receipts. Every tool call returns a receipt envelope you can verify independently.</p>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="connect.html">Connect</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="trust.html">Trust</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Facets</h2>
+  <table>
+    <tr><th>Facet</th><th>Tools</th><th>Access</th></tr>
+    <tr><td>Search</td><td><code>web_search</code>, <code>web_fetch</code></td><td>Free tier</td></tr>
+    <tr><td>Knowledge</td><td><code>kg_search</code>, <code>cve_lookup</code>, <code>article</code></td><td><code>article</code> is free on every cut, the other two need a paid cut</td></tr>
+    <tr><td>Intel Feeds</td><td><code>kev_browse</code>, <code>feed_since</code></td><td>Paid cuts only</td></tr>
+    <tr><td>Receipts</td><td><code>vex_lookup</code></td><td>Paid cuts only, further evidence tools planned</td></tr>
+  </table>
+
+  <h2>One endpoint, any combination</h2>
+  <p>Endpoint <code>https://graphwiz.ai/mcp</code> (alias <code>https://mcp.graphwiz.ai</code>). Auth is header only: <code>Authorization: Bearer gw_live_YOUR_KEY</code>. Keys are never accepted in URLs. Facets are combinable, so a single key can carry Search and Knowledge, or Knowledge with Feeds and Receipts.</p>
+  <p>Every response carries the same envelope: <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, <code>upstream_receipt</code>. Live provider receipts are published at <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+
+  <h2>Start here</h2>
+  <p>Copy the config for your harness, send one call, and read the receipt that comes back.</p>
+  <a class="cta" href="connect.html">Connect your harness</a>
+  <a class="cta secondary" href="pricing.html">See the cuts</a>
+</main>
+
+<footer>
+  <p>Docs: docs.graphwiz.ai. Support: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+</footer>
+</body>
+</html>

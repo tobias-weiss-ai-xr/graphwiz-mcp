@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphWiz MCP cuts and pricing</title>
+<style>
+  body { margin: 0; padding: 0 1.25rem 4rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #16202c; background: #fbfcfd; }
+  header, main, footer { max-width: 62rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1rem; border-bottom: 1px solid #dde3ea; }
+  h1 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+  .sub { color: #4b5b6b; margin: 0 0 1.25rem; }
+  nav a { margin-right: 1.1rem; color: #11507a; text-decoration: none; font-size: 0.95rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; }
+  table { border-collapse: collapse; width: 90%; max-width: 48rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+  th { background: #f1f5f8; font-weight: 600; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; background: #eef2f6; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  .note { background: #f1f5f8; border-left: 3px solid #11507a; padding: 0.75rem 1rem; margin: 1.25rem 0; font-size: 0.95rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cuts and pricing</h1>
+  <p class="sub">A cut is a preset bundle of facets. Four cuts cover the common shapes of work, and a-la-carte list prices exist for everything else.</p>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="connect.html">Connect</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="trust.html">Trust</a>
+  </nav>
+</header>
+
+<main>
+  <h2>The four cuts</h2>
+  <table>
+    <tr><th>Cut</th><th>Price</th><th>Facets included</th><th>Notes</th></tr>
+    <tr><td>Free</td><td>EUR 0</td><td>Search, <code>article</code>, Receipts demo mode</td><td>Daily caps apply</td></tr>
+    <tr><td>Builder</td><td>EUR 19/mo</td><td>Search + Knowledge</td><td>Research and lookup</td></tr>
+    <tr><td>Receipts</td><td>EUR 79/mo</td><td>Knowledge + Intel Feeds + Receipts</td><td>Evidence work, feed deltas, exploitability lookups</td></tr>
+    <tr><td>Full Brilliant</td><td>EUR 149/mo</td><td>All four facets</td><td>Highest caps of any cut</td></tr>
+  </table>
+
+  <h2>What each cut includes</h2>
+  <table>
+    <tr><th>Cut</th><th>Tools</th></tr>
+    <tr><td>Free</td><td><code>web_search</code>, <code>web_fetch</code>, <code>article</code>, Receipts demo mode</td></tr>
+    <tr><td>Builder</td><td><code>web_search</code>, <code>web_fetch</code>, <code>kg_search</code>, <code>cve_lookup</code>, <code>article</code></td></tr>
+    <tr><td>Receipts</td><td><code>kg_search</code>, <code>cve_lookup</code>, <code>article</code>, <code>kev_browse</code>, <code>feed_since</code>, <code>vex_lookup</code></td></tr>
+    <tr><td>Full Brilliant</td><td><code>web_search</code>, <code>web_fetch</code>, <code>kg_search</code>, <code>cve_lookup</code>, <code>article</code>, <code>kev_browse</code>, <code>feed_since</code>, <code>vex_lookup</code></td></tr>
+  </table>
+
+  <h2>A-la-carte list prices</h2>
+  <p>Per month, each facet priced on its own:</p>
+  <table>
+    <tr><th>Facet</th><th>Tools</th><th>List price</th></tr>
+    <tr><td>Search</td><td><code>web_search</code>, <code>web_fetch</code></td><td>EUR 9</td></tr>
+    <tr><td>Knowledge</td><td><code>kg_search</code>, <code>cve_lookup</code>, free <code>article</code></td><td>EUR 15</td></tr>
+    <tr><td>Intel Feeds</td><td><code>kev_browse</code>, <code>feed_since</code></td><td>EUR 19</td></tr>
+    <tr><td>Receipts</td><td><code>vex_lookup</code></td><td>EUR 59</td></tr>
+  </table>
+
+  <h2>Changing your cut</h2>
+  <p>An upgrade or downgrade is one key edit on the account side. Nothing else moves:</p>
+  <ol>
+    <li>Update the facets on the key.</li>
+    <li>Restart or reload your harness session.</li>
+    <li>The tools for the new facets appear in the tool list.</li>
+  </ol>
+  <p>There is no re-onboarding step. The endpoint, the auth header, and your harness config stay exactly as they are. Tools that are not part of your current cut are not listed for your key, and calls to them return an error that names the missing facet.</p>
+
+  <div class="note">
+    <strong>Access:</strong> payment links are not published yet. For access, pricing questions, or a trial of a paid cut, open an issue on GitHub. That is the only support channel.
+  </div>
+</main>
+
+<footer>
+  <p>Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>. Docs: docs.graphwiz.ai. Support: open an issue on GitHub.</p>
+</footer>
+</body>
+</html>
