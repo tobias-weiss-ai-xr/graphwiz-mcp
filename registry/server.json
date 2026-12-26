@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.graphwiz/mcp",
+  "title": "GraphWiz",
+  "description": "OSINT research MCP: CVE lookup, KEV feeds, graph search",
+  "version": "1.0.0",
+  "websiteUrl": "https://graphwiz.ai",
+  "repository": {
+    "url": "https://github.com/tobias-weiss-ai-xr/graphwiz-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://graphwiz.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer gw_live_{graphwiz_api_key}",
+          "isSecret": true,
+          "description": "GraphWiz API key (gw_live_...)"
+        }
+      ],
+      "variables": {
+        "graphwiz_api_key": {
+          "description": "Your GraphWiz API key from graphwiz.ai (starts with gw_live_)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      }
+    }
+  ]
+}
