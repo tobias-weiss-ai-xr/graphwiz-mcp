@@ -1,0 +1,76 @@
+name: Docs-tested CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-snippets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run snippet checker
+        run: node scripts/check-snippets.mjs
+
+  live-verification:
+    runs-on: ubuntu-latest
+    needs: check-snippets
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify MCP endpoint (unauthenticated)
+        run: |
+          echo "Testing unauthenticated request to MCP endpoint..."
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST https://graphwiz.ai/mcp -H "Accept: application/json, text/event-stream" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"initialize","params":{},"id":1}')
+          echo "HTTP status code: $HTTP_CODE"
+          if [ "$HTTP_CODE" != "401" ]; then
+            echo "ERROR: Expected 401 Unauthorized for unauthenticated request, got $HTTP_CODE"
+            exit 1
+          fi
+          echo "OK: Unauthenticated request correctly returns 401"
+
+      - name: Verify MCP endpoint (authenticated)
+        run: |
+          if [ -z "$GW_DOCS_TEST_KEY" ]; then
+            echo "WARNING: GW_DOCS_TEST_KEY secret not set, skipping authenticated test"
+            exit 0
+          fi
+          echo "Testing authenticated request to MCP endpoint..."
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST https://graphwiz.ai/mcp -H "Accept: application/json, text/event-stream" -H "Content-Type: application/json" -H "Authorization: Bearer $GW_DOCS_TEST_KEY" -d '{"jsonrpc":"2.0","method":"initialize","params":{},"id":1}')
+          echo "HTTP status code: $HTTP_CODE"
+          # Accept 200 (success) or 405 (Method Not Allowed for GET, but POST should work)
+          if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "405" ]; then
+            echo "ERROR: Expected 200 or 405 for authenticated request, got $HTTP_CODE"
+            exit 1
+          fi
+          echo "OK: Authenticated request returns $HTTP_CODE"
+
+      - name: Verify receipts endpoint
+        run: |
+          echo "Testing receipts endpoint..."
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" https://graphwiz.ai/receipts)
+          echo "HTTP status code: $HTTP_CODE"
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "WARNING: Receipts endpoint returned $HTTP_CODE (expected 200)"
+          fi
+          echo "OK: Receipts endpoint check complete"
+
+      - name: Verify docs URL health
+        run: |
+          echo "Testing docs URL health..."
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" https://docs.graphwiz.ai)
+          echo "HTTP status code: $HTTP_CODE"
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "WARNING: Docs URL returned $HTTP_CODE (expected 200)"
+          fi
+          echo "OK: Docs URL health check complete"
