@@ -1,13 +1,38 @@
 # GraphWiz MCP
 
+![GraphWiz MCP: a knowledge graph whose verdict node carries a verified receipt seal. Every verdict has a receipt.](assets/hero.svg)
+
 > Every verdict has a receipt.
 
-GraphWiz MCP is one streamable-HTTP MCP server that answers security and
-research questions with evidence attached. Four combinable facets (Search,
-Knowledge, Intel Feeds, Receipts), one endpoint, one key. Every tool call
-returns a receipt envelope (`key_id`, `facet`, `tool`, `took_ms`, `ts`,
-`upstream_receipt`) so any answer can be checked against its live upstream
-evidence. This repo is the public docs site at `https://docs.graphwiz.ai`.
+Most agent answers end at a confident sentence. GraphWiz MCP ends at the
+evidence behind it. Point your coding agent or chat client at one endpoint
+and it gets web search, a curated security knowledge graph, KEV and feed
+intel, and VEX receipts. Every tool call returns a receipt envelope
+(`key_id`, `facet`, `tool`, `took_ms`, `ts`, `upstream_receipt`), so you
+can check what the agent said against the live upstream evidence, and not
+against the agent.
+
+This repo is the public docs site at `https://docs.graphwiz.ai`.
+
+## Why receipts
+
+Three questions come up whenever an agent gives you a security answer:
+
+1. Did it actually look anything up, or did it guess fluently?
+2. Which source says this, and is that source current?
+3. Can I show this to someone else and have them verify it?
+
+The receipt envelope answers all three on every call. The provider receipt
+is published at [https://graphwiz.ai/receipts](https://graphwiz.ai/receipts)
+and tied to the `upstream_receipt` field in the response. If you can't
+verify a verdict, you have a receipt for why not.
+
+## What it costs to try
+
+- Free tier: web search, the `article` tool, and a capped receipts demo.
+  EUR 0, no card.
+- Cuts start at EUR 19/mo if you need the knowledge graph and beyond.
+  Full list in [cuts.md](cuts.md).
 
 ## Endpoint
 
@@ -108,6 +133,18 @@ Live provider receipts are published at
 [https://graphwiz.ai/receipts](https://graphwiz.ai/receipts). Check them
 before trusting any verdict: the receipt envelope on each tool call ties the
 answer back to the same upstream evidence.
+
+## Pricing
+
+| Cut | Price | What you get |
+| --- | --- | --- |
+| Free | EUR 0 | Search, `article`, capped receipts demo |
+| Builder | EUR 19/mo | Search + Knowledge |
+| Receipts | EUR 79/mo | Knowledge + Feeds + Receipts |
+| Full Brilliant | EUR 149/mo | Every facet |
+
+A-la-carte list prices: Search EUR 9, Knowledge EUR 15, Feeds EUR 19,
+Receipts EUR 59. Details in [cuts.md](cuts.md).
 
 ## Support
 

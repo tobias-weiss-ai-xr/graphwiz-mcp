@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="987" height="610" viewBox="0 0 987 610" role="img" aria-label="GraphWiz MCP: a knowledge graph with one verified receipt node, tagline Every verdict has a receipt">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111d34"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e0a82e" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#e0a82e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- canvas 987x610 = Fibonacci pair, aspect 1.618.
+       Focal node sits on the golden point (610, 233) = (0.618W, 0.382H). -->
+  <rect width="987" height="610" fill="url(#bg)"/>
+
+  <!-- faint golden-section guides as texture -->
+  <g stroke="#8fa3c8" stroke-opacity="0.06" stroke-width="1">
+    <line x1="377" y1="0" x2="377" y2="610"/>
+    <line x1="610" y1="0" x2="610" y2="610"/>
+    <line x1="0" y1="233" x2="987" y2="233"/>
+    <line x1="0" y1="377" x2="987" y2="377"/>
+  </g>
+
+  <!-- glow + focal receipt node -->
+  <circle cx="610" cy="233" r="144" fill="url(#glow)"/>
+
+  <!-- edges from satellites to the focal node -->
+  <g stroke="#3b4a63" stroke-width="2" fill="none">
+    <path d="M460 100 L610 233"/>
+    <path d="M844 146 L610 233"/>
+    <path d="M880 320 L610 233"/>
+    <path d="M760 434 L610 233"/>
+    <path d="M520 420 L610 233"/>
+  </g>
+  <g stroke="#3b4a63" stroke-width="2" fill="none" stroke-dasharray="5 8">
+    <path d="M844 146 L880 320"/>
+    <path d="M760 434 L880 320"/>
+  </g>
+
+  <!-- satellite nodes, Fibonacci radii -->
+  <g fill="#22304a" stroke="#8fa3c8" stroke-opacity="0.55" stroke-width="1.5">
+    <circle cx="460" cy="100" r="8"/>
+    <circle cx="844" cy="146" r="13"/>
+    <circle cx="880" cy="320" r="8"/>
+    <circle cx="760" cy="434" r="13"/>
+    <circle cx="520" cy="420" r="8"/>
+  </g>
+
+  <!-- focal node: verified receipt seal -->
+  <circle cx="610" cy="233" r="34" fill="#e0a82e"/>
+  <circle cx="610" cy="233" r="27" fill="none" stroke="#0b1220" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M597 233 L607 244 L624 221" fill="none" stroke="#0b1220" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- text block, left golden third, padding 55 -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="55" y="215" fill="#f2f5fa" font-size="72" font-weight="700">GraphWiz <tspan fill="#e0a82e">MCP</tspan></text>
+    <text x="55" y="280" fill="#e0a82e" font-size="30" font-weight="500">Every verdict has a receipt.</text>
+    <text x="55" y="330" fill="#aeb9cf" font-size="21">One endpoint. Four facets. One key.</text>
+  </g>
+
+  <!-- facet chips -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" fill="#aeb9cf">
+    <g transform="translate(55 382)">
+      <circle cx="8" cy="8" r="5" fill="#e0a82e"/>
+      <text x="21" y="13">Search</text>
+    </g>
+    <g transform="translate(158 382)">
+      <circle cx="8" cy="8" r="5" fill="#e0a82e"/>
+      <text x="21" y="13">Knowledge</text>
+    </g>
+    <g transform="translate(290 382)">
+      <circle cx="8" cy="8" r="5" fill="#e0a82e"/>
+      <text x="21" y="13">Feeds</text>
+    </g>
+    <g transform="translate(377 382)">
+      <circle cx="8" cy="8" r="5" fill="#e0a82e"/>
+      <text x="21" y="13">Receipts</text>
+    </g>
+  </g>
+</svg>
