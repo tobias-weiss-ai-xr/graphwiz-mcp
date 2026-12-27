@@ -89,6 +89,27 @@ if (task === "T-G05") {
   }
 }
 
+if (task === "T-G07") {
+  const idx = rd("pages/index.html") || "";
+  R("T-G07 index-hero", idx.includes("assets/hero.svg"));
+  noConflictMarkers("T-G07", ["pages/index.html"]);
+}
+
+if (task === "T-G08") {
+  for (const p of ["pages/connect.html", "pages/faq.html", "pages/pricing.html", "pages/trust.html", "pages/use-cases.html"]) {
+    const t = rd(p) || "";
+    R("T-G08 " + p + "-languages-link", t.includes("languages.md"), "len=" + t.length);
+  }
+}
+
+if (task === "T-G09") {
+  const readme = rd("README.md") || "";
+  const hasBash = /```bash\n[\s\S]*?```/.test(readme);
+  R("T-G09 readme-smoke-bash", hasBash && readme.includes("curl") && readme.includes("401"));
+  R("T-G09 readme-smoke-heading", /verify your setup/i.test(readme));
+  noConflictMarkers("T-G09", ["README.md"]);
+}
+
 if (task === "T-G06") {
   const readme = rd("README.md") || "";
   const smoke = /```bash\n[\s\S]*?curl[\s\S]*?401[\s\S]*?```/.test(readme) || (/```bash\n[\s\S]*?```/.test(readme) && readme.includes("401"));
@@ -101,6 +122,8 @@ if (task === "T-G06") {
   }
   noConflictMarkers("T-G06", ["README.md", "pages/index.html"]);
 }
+
+if (task === "T-G06") {
 
 console.log("gwmcp gate :: " + task);
 
