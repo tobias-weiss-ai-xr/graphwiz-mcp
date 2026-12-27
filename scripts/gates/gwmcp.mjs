@@ -123,8 +123,6 @@ if (task === "T-G06") {
   noConflictMarkers("T-G06", ["README.md", "pages/index.html"]);
 }
 
-if (task === "T-G06") {
-
 console.log("gwmcp gate :: " + task);
 
 if (task === "T-G01") {
