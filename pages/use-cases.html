@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphWiz MCP use cases: five workflows with receipts</title>
+<style>
+  body { margin: 0; padding: 0 1.25rem 4rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #16202c; background: #fbfcfd; }
+  header, main, footer { max-width: 62rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1rem; border-bottom: 1px solid #dde3ea; }
+  h1 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+  .sub { color: #4b5b6b; margin: 0 0 1.25rem; }
+  nav a { margin-right: 1.1rem; color: #11507a; text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { text-decoration: underline; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; }
+  table { border-collapse: collapse; width: 90%; max-width: 48rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+  th { background: #f1f5f8; font-weight: 600; }
+  pre { background: #16202c; color: #eef2f6; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  p code, li code, td code { background: #eef2f6; color: #16202c; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+  ol, ul { padding-left: 1.4rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Use cases</h1>
+  <p class="sub">What people actually point GraphWiz at, and the tool chain that answers each one. Every chain ends in the same receipt envelope, so the answer can be checked after the fact.</p>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="connect.html">Connect</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="trust.html">Trust</a>
+    <a href="faq.html">FAQ</a>
+    <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <p>Endpoint <code>https://graphwiz.ai/mcp</code> (alias <code>https://mcp.graphwiz.ai</code>), auth header only: <code>Authorization: Bearer gw_live_YOUR_KEY</code>. Tool details are on <a href="index.html">Overview</a>, cut requirements on <a href="pricing.html">Pricing</a>, and copy-paste prompts in the GitHub repo under <code>examples/prompts.md</code>.</p>
+
+  <h2>"Is this CVE exploitable in the stack we run?"</h2>
+  <p>The question that starts most security triage. The chain closes with an exploitability statement instead of a severity score alone.</p>
+  <ol>
+    <li><code>cve_lookup</code> with the CVE id: advisory facts, severity, references.</li>
+    <li><code>kev_browse</code> for the recent KEV entries, then filter the returned page for the affected vendor: is it in the CISA KEV catalog at all.</li>
+    <li><code>vex_lookup</code> with the CVE id or your product name as <code>asset</code>: the exploitability statement that says whether it applies to you.</li>
+  </ol>
+  <p>Cut: Receipts (EUR 79/mo) or Full Brilliant.</p>
+
+  <h2>"What changed in the threat feeds since Monday?"</h2>
+  <p>The delta pattern. You keep a local view current without re-reading whole feeds.</p>
+  <ol>
+    <li><code>feed_since</code> with the timestamp of your last run: only the newer items.</li>
+    <li>For each interesting item, <code>kg_search</code> on the product or actor name to attach what the knowledge graph already knows.</li>
+  </ol>
+  <p>Cut: Receipts or Full Brilliant (Feeds facet).</p>
+
+  <h2>"Find the source behind this claim"</h2>
+  <p>The research pattern, and the one the Free cut covers end to end.</p>
+  <ol>
+    <li><code>web_search</code> for the claim, to get candidate sources.</li>
+    <li><code>web_fetch</code> on the strongest URLs to read the actual pages.</li>
+    <li><code>article</code> with a topic slug for the reference background, free on every cut.</li>
+  </ol>
+  <p>Cut: Free (EUR 0).</p>
+
+  <h2>"What do we already know about this product or actor?"</h2>
+  <p>Institutional memory, without asking a person.</p>
+  <ol>
+    <li><code>kg_search</code> on the entity name: related entities, relations, summaries.</li>
+    <li>Follow up with <code>cve_lookup</code> on any CVE ids that surface.</li>
+  </ol>
+  <p>Cut: Builder (EUR 19/mo) or higher.</p>
+
+  <h2>"Prove to a reviewer what the agent knew and when"</h2>
+  <p>The audit pattern. The receipts are the evidence, not a narrative someone writes afterwards.</p>
+  <ol>
+    <li>Run any of the workflows above.</li>
+    <li>Collect the receipt envelope from each response: <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, <code>upstream_receipt</code>.</li>
+    <li>Verify each <code>upstream_receipt</code> at <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</li>
+  </ol>
+  <p>Any cut; the Free cut demo mode returns real envelope shapes for a small number of calls. See <a href="trust.html">Trust</a>.</p>
+
+  <h2>Choosing a chain by cut</h2>
+  <table>
+    <tr><th>If your key has</th><th>The chains available</th></tr>
+    <tr><td>Free</td><td>Find the source (search + <code>article</code>), receipt demo mode</td></tr>
+    <tr><td>Builder</td><td>Plus: what we know about an entity, CVE advisories</td></tr>
+    <tr><td>Receipts</td><td>Plus: CVE exploitability in your stack, feed deltas, VEX statements</td></tr>
+    <tr><td>Full Brilliant</td><td>All of the above, highest caps</td></tr>
+  </table>
+</main>
+
+<footer>
+  <p>Docs: docs.graphwiz.ai. Support: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+</footer>
+</body>
+</html>

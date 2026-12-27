@@ -6,8 +6,9 @@
 
 Most agent answers end at a confident sentence. GraphWiz MCP ends at the
 evidence behind it. Point your coding agent or chat client at one endpoint
-and it gets web search, a curated security knowledge graph, KEV and feed
-intel, and VEX receipts. Every tool call returns a receipt envelope
+and it gets web search, a curated security knowledge graph, CISA KEV and
+feed intel, and VEX receipts for security and OSINT research work. Every
+tool call returns a receipt envelope
 (`key_id`, `facet`, `tool`, `took_ms`, `ts`, `upstream_receipt`), so you
 can check what the agent said against the live upstream evidence, and not
 against the agent.
@@ -34,6 +35,28 @@ verify a verdict, you have a receipt for why not.
 - Cuts start at EUR 19/mo if you need the knowledge graph and beyond.
   Full list in [cuts.md](cuts.md).
 
+## What you get
+
+- **Four facets, one key**: Search, Knowledge, Intel Feeds, Receipts.
+  Details in [facets.md](facets.md).
+- **A free tier to start**: `web_search`, `web_fetch`, and `article` on the
+  Free cut, EUR 0, plus a capped receipts demo so you can inspect the
+  envelope before paying anything.
+- **Receipts on every call**: `key_id`, `facet`, `tool`, `took_ms`, `ts`,
+  `upstream_receipt`, verifiable at `https://graphwiz.ai/receipts`.
+- **Thirteen harness guides** plus ready-made configs in `examples/`, and
+  minimal zero-dependency clients for bash, Python, TypeScript, Go, and
+  Rust in [languages.md](languages.md).
+
+## What you can do with it
+
+Five workflows with the exact tool chain and a copy-paste prompt for each:
+CVE triage closed with a VEX statement, feed deltas since a timestamp,
+primary-source hunting on the free tier, knowledge-graph lookups, and
+audit trails a reviewer can verify. See [use-cases.md](use-cases.md) and
+[examples/prompts.md](examples/prompts.md). Common questions are answered
+in [faq.md](faq.md).
+
 ## Endpoint
 
 | Property | Value |
@@ -42,10 +65,18 @@ verify a verdict, you have a receipt for why not.
 | Alias URL | `https://mcp.graphwiz.ai` |
 | Protocol | streamable-HTTP MCP |
 | Auth | `Authorization: Bearer gw_live_YOUR_KEY` |
+| Unauthenticated | HTTP 401 with a Bearer challenge, no anonymous access |
 
 Auth is header only. Never place a key in a URL, a query string, or a path.
+Requests without a valid key are rejected with 401 before any tool runs.
 Keys are issued as `gw_live_YOUR_KEY`; use your real key where the
 placeholder appears below.
+
+## Listings
+
+- Glama connector listing: `https://glama.ai/mcp/connectors/ai.graphwiz/mcp`
+  (badge in the awesome-remote-mcp-servers entry)
+- Live provider receipts: `https://graphwiz.ai/receipts`
 
 ## Connect matrix
 
@@ -67,7 +98,11 @@ lives in the linked guide under `harnesses/`.
 | Codex | Needs `mcp-remote` shim | [codex.md](harnesses/codex.md) |
 | Pi | Works with headers natively | [pi.md](harnesses/pi.md) |
 | OpenCode | Works with headers natively | [opencode.md](harnesses/opencode.md) |
-| Any other streamable-HTTP client | Works with headers natively | [generic-streamable-http.md](harnesses/generic-streamable-http.md) |
+| Any other harness | shim | `generic` (mcp-remote) |
+
+Any streamable-HTTP client not listed above works too, in any language.
+See [languages.md](languages.md) for minimal clients in bash, Python,
+TypeScript, Go, and Rust.
 
 ## Auth compatibility matrix
 

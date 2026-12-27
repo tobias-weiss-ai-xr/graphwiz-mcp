@@ -77,7 +77,7 @@ missing facet.
 
 Payment links are not published yet. For access, pricing questions, or a
 trial of a paid cut, open an issue on GitHub. That is the only support
-channel, and it is also where early access is coordinated.
+channel, and it is also where access requests are coordinated.
 
 ## See also
 

@@ -34,7 +34,7 @@ and minimal HTML. No build step, no package.json BY DESIGN.
 - Slogan: "Every verdict has a receipt." Every tool call returns a receipt
   envelope: `{key_id, facet, tool, took_ms, ts, upstream_receipt}`.
 - Trust surface: live provider receipts at `https://graphwiz.ai/receipts`.
-- Docs site: `https://docs.graphwiz.ai` (this repo via GitHub Pages).
+- Docs site: `https://docs.graphwiz.ai` (served from `pages/` in this repo).
 
 ## Config snippets
 

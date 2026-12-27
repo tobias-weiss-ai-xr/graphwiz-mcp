@@ -1,0 +1,63 @@
+name: Deploy docs
+
+# Syncs pages/ to the docs host (docs.graphwiz.ai). The gw-docs container
+# serves /data/gw-docs on 127.0.0.1:3018 behind traefik; the container image
+# is built and refreshed by the contextual-intelligence Deploy workflow.
+# This workflow only ships content (and brings the container up if the
+# image already exists on the host).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pages/**'
+      - '.github/workflows/deploy-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync pages/ to the docs host
+        env:
+          DOCS_DEPLOY_KEY: ${{ secrets.DOCS_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DOCS_DEPLOY_KEY" ]; then
+            echo "::error::DOCS_DEPLOY_KEY secret not set"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DOCS_DEPLOY_KEY" > ~/.ssh/docs_deploy
+          chmod 600 ~/.ssh/docs_deploy
+          ssh-keyscan -H 195.90.216.159 >> ~/.ssh/known_hosts 2>/dev/null || true
+          SSH="ssh -i ~/.ssh/docs_deploy -o StrictHostKeyChecking=accept-new weiss@195.90.216.159"
+          $SSH 'mkdir -p /data/gw-docs'
+          # Bring the container up if it is not running and the image exists
+          # (image is pushed by the contextual-intelligence Deploy workflow).
+          $SSH 'docker ps -a --format "{{.Names}}" | grep -qx ci-gw-docs || \
+                (docker image inspect registry.graphwiz.ai/gw-docs:latest >/dev/null 2>&1 && \
+                 docker run -d --network host --name ci-gw-docs --restart unless-stopped \
+                   -e PORT=3018 -e GW_DOCS_HOST=127.0.0.1 -e DOCS_DIR=/srv/docs \
+                   -v /data/gw-docs:/srv/docs:ro registry.graphwiz.ai/gw-docs:latest) || \
+                echo "gw-docs image not on host yet; container start deferred to next CI deploy"'
+          rsync -az --delete -e "ssh -i ~/.ssh/docs_deploy -o StrictHostKeyChecking=accept-new" \
+            pages/ weiss@195.90.216.159:/data/gw-docs/
+          $SSH 'docker exec ci-gw-docs true 2>/dev/null && echo container-running || echo container-absent'
+
+      - name: Verify docs site
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 https://docs.graphwiz.ai/)
+          echo "docs.graphwiz.ai -> $code"
+          if [ "$code" != "200" ]; then
+            echo "::warning::docs.graphwiz.ai returned $code (traefik route or container may still be coming up)"
+          fi
+          for p in connect.html use-cases.html pricing.html trust.html faq.html; do
+            c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://docs.graphwiz.ai/$p")
+            echo "/$p -> $c"
+            if [ "$c" != "200" ]; then exit 1; fi
+          done

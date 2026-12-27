@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphWiz MCP FAQ</title>
+<style>
+  body { margin: 0; padding: 0 1.25rem 4rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #16202c; background: #fbfcfd; }
+  header, main, footer { max-width: 62rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1rem; border-bottom: 1px solid #dde3ea; }
+  h1 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+  .sub { color: #4b5b6b; margin: 0 0 1.25rem; }
+  nav a { margin-right: 1.1rem; color: #11507a; text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { text-decoration: underline; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; }
+  h3 { font-size: 1.02rem; margin: 1.5rem 0 0.4rem; }
+  pre { background: #16202c; color: #eef2f6; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  p code, li code { background: #eef2f6; color: #16202c; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+  ol, ul { padding-left: 1.4rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FAQ</h1>
+  <p class="sub">Short answers to the questions that come up before and after connecting.</p>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="connect.html">Connect</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="trust.html">Trust</a>
+    <a href="faq.html">FAQ</a>
+    <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <p>Endpoint <code>https://graphwiz.ai/mcp</code> (alias <code>https://mcp.graphwiz.ai</code>). Auth: header only, <code>Authorization: Bearer gw_live_YOUR_KEY</code>.</p>
+
+  <h2>Setup</h2>
+  <h3>Which harnesses work?</h3>
+  <p>All thirteen documented harnesses work: eight natively with custom headers (Claude Code, Cursor, Windsurf, Cline, VS Code Copilot, Zed, Pi, OpenCode), and four through the <code>mcp-remote</code> shim (Claude Desktop, Goose, Gemini CLI, Codex). The full matrix is on <a href="connect.html">Connect</a>, and per-harness guides live in the GitHub repo under <code>harnesses/</code>.</p>
+  <h3>Can I put the key in the URL?</h3>
+  <p>No. GraphWiz accepts the key only in the <code>Authorization</code> header and rejects key-in-URL requests by design. If your harness cannot send custom headers, use the <code>mcp-remote</code> shim, which injects the header for you:</p>
+  <pre><code>export GW_API_KEY=gw_live_YOUR_KEY
+npx mcp-remote https://graphwiz.ai/mcp --header "Authorization: Bearer ${GW_API_KEY}"</code></pre>
+  <h3>Where does the config live for my harness?</h3>
+  <p>Copy one of the ready-made files in the GitHub repo under <code>examples/</code>, for example <code>examples/pi-config.json</code> or <code>examples/mcp.toml</code>, or follow the step-by-step guide in <code>harnesses/</code> for your harness.</p>
+  <h3>Do I need to reconfigure anything when I change cuts?</h3>
+  <p>No. Change the facets on the key, restart your harness session, and the tool list updates. The endpoint, the auth header, and the config all stay the same. See <a href="pricing.html">Pricing</a>.</p>
+
+  <h2>Facets and cuts</h2>
+  <h3>What can I try for free?</h3>
+  <p>The Free cut (EUR 0) includes <code>web_search</code>, <code>web_fetch</code>, the <code>article</code> tool, and Receipts in demo mode with daily caps. That is enough to connect, send real calls, and inspect the receipt envelope format.</p>
+  <h3>What happens if I call a tool my cut does not include?</h3>
+  <p>The tool is not listed for your key, and a call to it returns an error that names the missing facet.</p>
+  <h3>Can I mix facets a-la-carte?</h3>
+  <p>Yes. List prices per facet per month: Search EUR 9, Knowledge EUR 15, Feeds EUR 19, Receipts EUR 59. If one of the four preset cuts matches your mix, the cut is the simpler choice because it also carries the combined caps.</p>
+
+  <h2>Receipts and trust</h2>
+  <h3>What exactly comes back with every answer?</h3>
+  <p>A receipt envelope: <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, <code>upstream_receipt</code>. Same shape on every tool. Details on <a href="trust.html">Trust</a>.</p>
+  <h3>How do I verify a receipt?</h3>
+  <p>Take the <code>upstream_receipt</code> from your response and find the matching entry at <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>. The entry confirms the underlying fetch and its time, independently of your logs.</p>
+  <h3>Does a receipt prove the upstream data was correct?</h3>
+  <p>No, and we say so plainly: a receipt proves the call happened and names the upstream fetch. It makes review cheap; it does not replace review.</p>
+  <h3>Is the receipt safe to store or forward?</h3>
+  <p>Yes. The envelope carries no prompt text and no API key. <code>key_id</code> is a short, non-secret identifier, never the full key.</p>
+
+  <h2>Billing and support</h2>
+  <h3>How do I pay or get a trial?</h3>
+  <p>Payment links are not published yet. Open an issue on GitHub for access, pricing questions, or a trial of a paid cut. GitHub issues are the only support channel.</p>
+</main>
+
+<footer>
+  <p>Docs: docs.graphwiz.ai. Support: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+</footer>
+</body>
+</html>
