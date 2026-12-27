@@ -185,8 +185,8 @@ if (task === "T-G03") {
 if (task === "T-G04") {
   const wf = rd(".github/workflows/docs-tested.yml");
   R("T-G04 docs-tested-workflow", wf != null && wf.includes("curl") && wf.includes("401"), "len=" + (wf || "").length);
-  const pages = rd(".github/workflows/pages.yml");
-  R("T-G04 pages-workflow", pages != null && /deploy-pages|gh-pages/.test(pages), "len=" + (pages || "").length);
+  const pages = rd(".github/workflows/deploy-docs.yml");
+  R("T-G04 docs-deploy-workflow", pages != null && /rsync|deploy/i.test(pages) && pages.includes("pages/"), "len=" + (pages || "").length);
   const checker = rd("scripts/check-snippets.mjs");
   R("T-G04 snippet-checker-exists", checker != null && checker.length > 500, "len=" + (checker || "").length);
   const examples = fs.existsSync("examples") ? fs.readdirSync("examples").filter((f) => f.endsWith(".json") || f.endsWith(".toml")) : [];
