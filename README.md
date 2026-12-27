@@ -147,8 +147,36 @@ supports custom headers on remote MCP servers:
 }
 ```
 
-Then call any tool from your facet cut. Every response ends with a receipt
-envelope.
+### Verify your setup
+
+Run this quick smoke test to confirm your endpoint and key work. Paste the
+whole block into your terminal and replace `gw_live_YOUR_KEY` with your real key.
+
+```bash
+export GW_API_KEY=gw_live_YOUR_KEY
+
+# 1) Verify unauthenticated request returns 401
+RESP=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://graphwiz.ai/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"smoke","version":"0.1.0"}}}')
+echo $RESP
+[ "$RESP" = "401" ] || exit 1
+
+# 2) Initialize with auth to see serverInfo
+RESP=$(curl -s -N -X POST https://graphwiz.ai/mcp \
+  -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer \${GW_API_KEY}" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"smoke","version":"0.1.0"}}}')
+echo "$RESP" | sed -n 's/^data: //p'
+
+# 3) One tool call - web_search with a trivial query
+curl -s -N -X POST https://graphwiz.ai/mcp \
+  -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer \${GW_API_KEY}" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools\/call","params":{"id":"s1","name":"web_search","arguments":{"query":"test"}}}' | sed -n 's/^data: //p'
+```
+
+Every response ends with a receipt envelope.
 
 ## Facets
 
