@@ -71,6 +71,37 @@ const HARNESS_FILES = [
 const TOOL_NAMES = ["web_search", "web_fetch", "kg_search", "cve_lookup", "article", "vex_lookup", "kev_browse", "feed_since"];
 const PRICES = ["EUR 19", "EUR 79", "EUR 149", "EUR 9", "EUR 15", "EUR 59"];
 
+if (task === "T-G05") {
+  // every documented harness has a copy-paste config in examples/
+  const EXPECTED = [
+    "claude-desktop.json", "claude-code.json", "cursor.json", "windsurf.json",
+    "cline.json", "vscode-copilot.json", "zed.json", "goose.toml",
+    "gemini-cli.json", "codex.toml", "pi-config.json", "opencode.json",
+    "generic.json", "mcp.toml",
+  ];
+  for (const f of EXPECTED) {
+    const p = path.join("examples", f);
+    const t = rd(p);
+    R("T-G05 examples/" + f, t != null && (t.includes("graphwiz.ai/mcp") || t.includes("mcp.graphwiz.ai")) && /Bearer/.test(t), t == null ? "missing" : "no endpoint or Bearer");
+    if (t != null && f.endsWith(".json")) {
+      try { JSON.parse(t); ok("T-G05 " + f + " parses"); } catch (e) { bad("T-G05 " + f + " parses", e.message.slice(0, 60)); }
+    }
+  }
+}
+
+if (task === "T-G06") {
+  const readme = rd("README.md") || "";
+  const smoke = /```bash\n[\s\S]*?curl[\s\S]*?401[\s\S]*?```/.test(readme) || (/```bash\n[\s\S]*?```/.test(readme) && readme.includes("401"));
+  R("T-G06 readme-smoke-test", smoke && /verify/i.test(readme));
+  const idx = rd("pages/index.html") || "";
+  R("T-G06 index-hero", idx.includes("assets/hero.svg"));
+  for (const p of ["pages/connect.html", "pages/faq.html", "pages/pricing.html", "pages/trust.html", "pages/use-cases.html"]) {
+    const t = rd(p) || "";
+    R("T-G06 " + p + "-languages-link", t.includes("languages.md"), "len=" + t.length);
+  }
+  noConflictMarkers("T-G06", ["README.md", "pages/index.html"]);
+}
+
 console.log("gwmcp gate :: " + task);
 
 if (task === "T-G01") {
