@@ -48,6 +48,7 @@
 npx mcp-remote https://graphwiz.ai/mcp --header "Authorization: Bearer ${GW_API_KEY}"</code></pre>
   <h3>Where does the config live for my harness?</h3>
   <p>Copy one of the ready-made files in the GitHub repo under <code>examples/</code>, for example <code>examples/pi-config.json</code> or <code>examples/mcp.toml</code>, or follow the step-by-step guide in <code>harnesses/</code> for your harness.</p>
+  <p>Minimal zero-dependency clients for bash, Python, TypeScript, Go, and Rust live in the repo under <code>examples/clients/</code>; <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp/blob/main/languages.md">languages.md</a> shows the wire protocol they all speak.</p>
   <h3>Do I need to reconfigure anything when I change cuts?</h3>
   <p>No. Change the facets on the key, restart your harness session, and the tool list updates. The endpoint, the auth header, and the config all stay the same. See <a href="pricing.html">Pricing</a>.</p>
 
