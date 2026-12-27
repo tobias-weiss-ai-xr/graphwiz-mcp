@@ -13,7 +13,7 @@ tool call returns a receipt envelope
 can check what the agent said against the live upstream evidence, and not
 against the agent.
 
-This repo is the public docs site at `https://docs.graphwiz.ai`.
+The public docs site at `https://docs.graphwiz.ai` is served from the `pages/` directory of this repo.
 
 ## Why receipts
 
@@ -74,8 +74,8 @@ placeholder appears below.
 
 ## Listings
 
+- Official MCP registry: `ai.graphwiz/mcp` v1.0.0, status active (manifest in `registry/server.json`)
 - Glama connector listing: `https://glama.ai/mcp/connectors/ai.graphwiz/mcp`
-  (badge in the awesome-remote-mcp-servers entry)
 - Live provider receipts: `https://graphwiz.ai/receipts`
 
 ## Connect matrix
@@ -98,7 +98,7 @@ lives in the linked guide under `harnesses/`.
 | Codex | Needs `mcp-remote` shim | [codex.md](harnesses/codex.md) |
 | Pi | Works with headers natively | [pi.md](harnesses/pi.md) |
 | OpenCode | Works with headers natively | [opencode.md](harnesses/opencode.md) |
-| Any other harness | shim | `generic` (mcp-remote) |
+| Any other streamable-HTTP client | custom headers, or the shim | [generic-streamable-http.md](harnesses/generic-streamable-http.md) |
 
 Any streamable-HTTP client not listed above works too, in any language.
 See [languages.md](languages.md) for minimal clients in bash, Python,

@@ -41,7 +41,7 @@
 
   <h2>Setup</h2>
   <h3>Which harnesses work?</h3>
-  <p>All thirteen documented harnesses work: eight natively with custom headers (Claude Code, Cursor, Windsurf, Cline, VS Code Copilot, Zed, Pi, OpenCode), and four through the <code>mcp-remote</code> shim (Claude Desktop, Goose, Gemini CLI, Codex). The full matrix is on <a href="connect.html">Connect</a>, and per-harness guides live in the GitHub repo under <code>harnesses/</code>.</p>
+  <p>All thirteen connect-matrix entries work: eight harnesses natively with custom headers (Claude Code, Cursor, Windsurf, Cline, VS Code Copilot, Zed, Pi, OpenCode); the rest (Claude Desktop, Goose, Gemini CLI, Codex, and any other client without header support) go through the <code>mcp-remote</code> shim. The full matrix is on <a href="connect.html">Connect</a>, and per-harness guides live in the GitHub repo under <code>harnesses/</code>.</p>
   <h3>Can I put the key in the URL?</h3>
   <p>No. GraphWiz accepts the key only in the <code>Authorization</code> header and rejects key-in-URL requests by design. If your harness cannot send custom headers, use the <code>mcp-remote</code> shim, which injects the header for you:</p>
   <pre><code>export GW_API_KEY=gw_live_YOUR_KEY

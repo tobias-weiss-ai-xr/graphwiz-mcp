@@ -86,21 +86,22 @@
   <h2>Harness matrix</h2>
   <table>
     <tr><th>Harness</th><th>Config style</th><th>Connection</th></tr>
-    <tr><td>Claude Desktop</td><td>JSON</td><td>direct headers</td></tr>
+    <tr><td>Claude Desktop</td><td>JSON via shim</td><td><code>mcp-remote</code></td></tr>
     <tr><td>Claude Code</td><td>CLI command</td><td>direct headers</td></tr>
     <tr><td>Cursor</td><td>JSON</td><td>direct headers</td></tr>
     <tr><td>Windsurf</td><td>JSON</td><td>direct headers</td></tr>
     <tr><td>Cline</td><td>JSON</td><td>direct headers</td></tr>
     <tr><td>VS Code with Copilot</td><td>JSON</td><td>direct headers</td></tr>
     <tr><td>Zed</td><td>JSON</td><td>direct headers</td></tr>
-    <tr><td>Goose</td><td>YAML</td><td>direct headers</td></tr>
-    <tr><td>Gemini CLI</td><td>JSON</td><td>direct headers</td></tr>
-    <tr><td>Codex</td><td>TOML</td><td>direct headers</td></tr>
+    <tr><td>Goose</td><td>YAML via shim</td><td><code>mcp-remote</code></td></tr>
+    <tr><td>Gemini CLI</td><td>JSON via shim</td><td><code>mcp-remote</code></td></tr>
+    <tr><td>Codex</td><td>TOML via shim</td><td><code>mcp-remote</code></td></tr>
     <tr><td>Pi</td><td>JSON</td><td>direct headers</td></tr>
     <tr><td>OpenCode</td><td>JSON</td><td>direct headers</td></tr>
-    <tr><td>Any other harness</td><td>JSON via shim</td><td><code>mcp-remote</code></td></tr>
+    <tr><td>Any other harness</td><td>JSON</td><td>direct headers or <code>mcp-remote</code></td></tr>
   </table>
   <p>Per-harness setup pages live in the GitHub repository under the harnesses directory. Read the page that matches your client for the exact file location and reload step.</p>
+  <p>Minimal zero-dependency clients for bash, Python, TypeScript, Go, and Rust live in the repo under <code>examples/clients/</code>; <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp/blob/main/languages.md">languages.md</a> shows the wire protocol they all speak.</p>
 
   <h2>Check the connection</h2>
   <p>After reloading, ask your client to call <code>web_search</code> with a short query. A working connection returns results plus a receipt envelope with <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, and <code>upstream_receipt</code>. If the tool list is empty, the facet is probably not part of your current cut; see <a href="pricing.html">Pricing</a>.</p>

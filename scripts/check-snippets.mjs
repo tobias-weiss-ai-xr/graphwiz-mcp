@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * check-snippets.mjs — verify all fenced code blocks in markdown
+ * check-snippets.mjs: verify all fenced code blocks in markdown
  *
  * Scans all markdown files for fenced blocks tagged json, toml, or bash
  * and validates they are syntactically correct.

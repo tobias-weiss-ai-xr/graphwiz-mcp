@@ -1,7 +1,8 @@
-# graphwiz-mcp — worker rules (READ FIRST)
+# graphwiz-mcp: worker rules (READ FIRST)
 
 This is the PUBLIC docs repo for the GraphWiz MCP product ("the diamond").
-Everything here ships to GitHub and docs.graphwiz.ai. Plain markdown, JSON,
+Everything here ships to GitHub; the docs site at docs.graphwiz.ai is served
+from `pages/`. Plain markdown, JSON,
 and minimal HTML. No build step, no package.json BY DESIGN.
 
 ## Hard constraints

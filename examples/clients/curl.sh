@@ -14,10 +14,10 @@ post() { # post <json-payload>
     -d "$1" | sed -n 's/^data: //p'
 }
 
-# 1. initialize (server returns an Mcp-Session-Id header)
+# 1. initialize (the gateway is stateless: no session id is issued or required)
 post '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl-example","version":"0.1.0"}}}' | jq .
 
-# 2. initialized notification (no response body expected)
+# 2. initialized notification (the server answers 202 with no body)
 curl -sS -o /dev/null -X POST "$URL" -H "$AUTH" -H "$ACCEPT" -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
 

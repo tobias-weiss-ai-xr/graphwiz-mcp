@@ -8,10 +8,11 @@ Short answers to the questions that come up before and after connecting.
 ## Setup
 
 **Which harnesses work?**
-All thirteen documented harnesses work: eight natively with custom headers
-(Claude Code, Cursor, Windsurf, Cline, VS Code Copilot, Zed, Pi, OpenCode),
-and four through the `mcp-remote` shim (Claude Desktop, Goose, Gemini CLI,
-Codex). The full matrix with links is in the
+All thirteen connect-matrix entries work: eight harnesses natively with
+custom headers (Claude Code, Cursor, Windsurf, Cline, VS Code Copilot, Zed,
+Pi, OpenCode); the rest (Claude Desktop, Goose, Gemini CLI, Codex, and any
+other client without header support) go through the `mcp-remote` shim, which
+injects the header for you. The full matrix with links is in the
 [README connect matrix](README.md#connect-matrix), and per-harness guides
 live in `harnesses/`.
 

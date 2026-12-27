@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * gwmcp.mjs — offline acceptance gates for the gwmcp-r1 agentflow campaign
+ * gwmcp.mjs: offline acceptance gates for the gwmcp-r1 agentflow campaign
  * (public graphwiz-mcp docs repo: connect matrix, facets, cuts, trust).
  *
  * Pure node, zero deps, resolves every path from process.cwd() so it runs
- * inside an af worktree. No npm/bun/vitest — this repo has no package.json
+ * inside an af worktree. No npm/bun/vitest: this repo has no package.json
  * by design.
  *
  * Usage: node scripts/gates/gwmcp.mjs <TASK-ID>
