@@ -1,0 +1,6 @@
+mcpServers:
+  graphwiz:
+    type: http
+    url: https://graphwiz.ai/mcp
+    headers:
+      Authorization: "Bearer gw_live_YOUR_KEY"

@@ -1,0 +1,6 @@
+[server.graphwiz]
+type = "http"
+url = "https://graphwiz.ai/mcp"
+
+[server.graphwiz.headers]
+Authorization = "Bearer gw_live_YOUR_KEY"
