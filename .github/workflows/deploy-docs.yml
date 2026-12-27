@@ -37,6 +37,9 @@ jobs:
           ssh-keyscan -H 195.90.216.159 >> ~/.ssh/known_hosts 2>/dev/null || true
           SSH="ssh -i ~/.ssh/docs_deploy -o StrictHostKeyChecking=accept-new weiss@195.90.216.159"
           $SSH 'mkdir -p /data/gw-docs'
+          # rsync needs the target dir owned by the deploy user; a root-owned
+          # dir fails with exit 23 (mkstemp: Permission denied) on a fresh host.
+          $SSH 'sudo chown -R weiss:weiss /data/gw-docs && sudo chmod 755 /data/gw-docs'
           # Bring the container up if it is not running and the image exists
           # (image is pushed by the contextual-intelligence Deploy workflow).
           $SSH 'docker ps -a --format "{{.Names}}" | grep -qx ci-gw-docs || \
