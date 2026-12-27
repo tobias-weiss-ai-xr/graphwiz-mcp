@@ -21,6 +21,28 @@ jobs:
       - name: Run snippet checker
         run: node scripts/check-snippets.mjs
 
+  acceptance-gates:
+    runs-on: ubuntu-latest
+    needs: check-snippets
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run all acceptance gates (T-G00 self-test first)
+        run: |
+          for g in T-G00 T-G01 T-G02 T-G03 T-G04 T-G05 T-G06 T-G07 T-G08 T-G09; do
+            echo "== $g =="
+            node scripts/gates/gwmcp.mjs "$g"
+          done
+
+      - name: Smoke-test script is syntactically valid bash
+        run: bash -n scripts/verify-connection.sh
+
   live-verification:
     runs-on: ubuntu-latest
     needs: check-snippets

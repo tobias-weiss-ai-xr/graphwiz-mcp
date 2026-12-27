@@ -125,6 +125,19 @@ if (task === "T-G06") {
 
 console.log("gwmcp gate :: " + task);
 
+if (task === "T-G00") {
+  // self-test: every gate id must RUN and print its summary line, even when it
+  // fails checks. A SyntaxError or crash (no summary line) is a hard failure.
+  const { execSync } = await import("node:child_process");
+  const ids = ["T-G01", "T-G02", "T-G03", "T-G04", "T-G05", "T-G06", "T-G07", "T-G08", "T-G09"];
+  for (const id of ids) {
+    let out = "";
+    try { out = execSync("node scripts/gates/gwmcp.mjs " + id, { stdio: "pipe" }).toString(); }
+    catch (e) { out = ((e.stdout || "") + (e.stderr || "")).toString(); }
+    R("T-G00 " + id + " runs-and-summarizes", out.includes("gwmcp gate :: " + id + " ::"), out.slice(-120));
+  }
+}
+
 if (task === "T-G01") {
   const readme = rd("README.md");
   R("T-G01 readme-exists", readme != null && readme.length > 2500, "len=" + (readme || "").length);

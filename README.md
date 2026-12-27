@@ -150,7 +150,9 @@ supports custom headers on remote MCP servers:
 ### Verify your setup
 
 Run this quick smoke test to confirm your endpoint and key work. Paste the
-whole block into your terminal and replace `gw_live_YOUR_KEY` with your real key.
+whole block into your terminal and replace `gw_live_YOUR_KEY` with your real
+key. The same check ships as a ready-made script, so you can also just run
+`bash scripts/verify-connection.sh` with `GW_API_KEY` set.
 
 ```bash
 export GW_API_KEY=gw_live_YOUR_KEY
