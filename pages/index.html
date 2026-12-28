@@ -17,15 +17,19 @@
   th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
   th { background: #f1f5f8; font-weight: 600; }
   code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; background: #eef2f6; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  pre { background: #16202c; color: #eef2f6; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
   .cta { display: inline-block; margin: 1.25rem 1rem 0 0; padding: 0.6rem 1.1rem; background: #11507a; color: #fff; text-decoration: none; border-radius: 5px; font-size: 0.95rem; }
   .cta.secondary { background: #fff; color: #11507a; border: 1px solid #11507a; }
+  .teaser { background: #eef6fb; border-left: 3px solid #11507a; padding: 0.85rem 1rem; margin: 1.25rem 0; font-size: 0.97rem; }
+  .hero { display: flex; margin: 0.5rem 0 1rem; }
+  .hero img { flex: 1 1 auto; min-width: 0; max-width: 46rem; height: auto; border-radius: 8px; display: block; }
   footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
 </style>
 </head>
 <body>
 <header>
   <p class="slogan">Every verdict has a receipt.</p>
-  <img src="../assets/hero.svg" alt="GraphWiz MCP: knowledge graph with a verified receipt node. Every verdict has a receipt." style="width:100%;max-width:46rem;height:auto;border-radius:8px;margin:0.5rem 0 1rem;display:block;">
+  <div class="hero"><img src="../assets/hero.svg" alt="GraphWiz MCP: knowledge graph with a verified receipt node. Every verdict has a receipt."></div>
   <p class="sub">GraphWiz MCP is one streamable-HTTP endpoint with four combinable facets: Search, Knowledge, Intel Feeds, and Receipts. Every tool call returns a receipt envelope you can verify independently.</p>
   <nav>
     <a href="index.html">Overview</a>
@@ -39,13 +43,19 @@
 </header>
 
 <main>
+  <h2>No key needed to try</h2>
+  <p>Point your agent at the endpoint and call a tool. No key, no signup, no card: the keyless teaser gives you 20 requests per day, free.</p>
+  <pre><code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code></pre>
+  <p>Any other harness works the same way: add <code>https://graphwiz.ai/mcp</code> as a streamable-HTTP server and leave the header out. Keyless usage does not persist, so add an email key when you want your usage kept and higher caps unlocked. Keys and cuts live on the human page, <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>; the <code>/mcp</code> URL above is the agent endpoint and answers JSON-RPC, not browsers.</p>
+
   <h2>Facets</h2>
   <table>
     <tr><th>Facet</th><th>Tools</th><th>Access</th></tr>
-    <tr><td>Search</td><td><code>web_search</code>, <code>web_fetch</code></td><td>Free tier</td></tr>
+    <tr><td>Search</td><td><code>web_search</code>, <code>web_fetch</code></td><td>Keyless teaser, then Free tier</td></tr>
     <tr><td>Knowledge</td><td><code>kg_search</code>, <code>cve_lookup</code>, <code>article</code></td><td><code>article</code> is free on every cut, the other two need a paid cut</td></tr>
     <tr><td>Intel Feeds</td><td><code>kev_browse</code>, <code>feed_since</code></td><td>Paid cuts only</td></tr>
     <tr><td>Receipts</td><td><code>vex_lookup</code></td><td>Paid cuts only, further evidence tools planned</td></tr>
+    <tr><td>Supplier exposure</td><td>Zero-integration supplier monitoring</td><td>Receipts and Full Brilliant cuts</td></tr>
   </table>
 
   <h2>One endpoint, any combination</h2>
@@ -53,14 +63,14 @@
   <p>Every response carries the same envelope: <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, <code>upstream_receipt</code>. Live provider receipts are published at <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
 
   <h2>Start here</h2>
-  <p>Copy the config for your harness, send one call, and read the receipt that comes back. A free Search key is issued instantly at <a href="https://graphwiz.ai/mcp">graphwiz.ai/mcp</a>, no account needed.</p>
+  <p>Copy the config for your harness, send one call, and read the receipt that comes back. The keyless path takes one command and gives you 20 requests per day; a free Search key by email is issued instantly at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>, no account needed, and it is the way to persist usage and unlock upgrades.</p>
   <a class="cta" href="connect.html">Connect your harness</a>
-  <a class="cta" href="https://graphwiz.ai/mcp">Get a free key</a>
+  <a class="cta" href="https://graphwiz.ai/connect">Get a free key</a>
   <a class="cta secondary" href="pricing.html">See the cuts</a>
 </main>
 
 <footer>
-  <p>Docs: docs.graphwiz.ai. Get a free key at <a href="https://graphwiz.ai/mcp">graphwiz.ai/mcp</a>. Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+  <p>Docs: docs.graphwiz.ai. Get a free key at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>. Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
 </footer>
 </body>
 </html>

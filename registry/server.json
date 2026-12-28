@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.graphwiz/mcp",
   "title": "GraphWiz",
-  "description": "One key, four facets: web search, a security knowledge graph, live intel feeds, and verifiable VEX receipts. Every verdict has a receipt.",
-  "version": "1.1.0",
-  "websiteUrl": "https://graphwiz.ai",
+  "description": "One endpoint, four combinable facets: web search, a security knowledge graph, KEV and CVE intel feeds, and VEX receipts. Supplier exposure adds zero-integration supplier monitoring over public data. Every verdict has a receipt.",
+  "version": "1.2.0",
+  "websiteUrl": "https://graphwiz.ai/connect",
   "repository": {
     "url": "https://github.com/tobias-weiss-ai-xr/graphwiz-mcp",
     "source": "github"
@@ -18,16 +18,48 @@
           "name": "Authorization",
           "value": "Bearer gw_live_{graphwiz_api_key}",
           "isSecret": true,
-          "description": "GraphWiz API key (gw_live_...)"
+          "description": "GraphWiz API key (gw_live_...). The keyless teaser works with no header at all: 20 requests per day."
         }
       ],
       "variables": {
         "graphwiz_api_key": {
-          "description": "Your GraphWiz API key. Get a free Search key instantly, no account needed, at https://graphwiz.ai/mcp (starts with gw_live_)",
+          "description": "Your GraphWiz API key (starts with gw_live_). Get a free key by email, no account needed, at https://graphwiz.ai/connect. Optional: without a key the keyless teaser allows 20 requests per day.",
           "isRequired": true,
           "isSecret": true
         }
       }
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "keywords": [
+        "cve",
+        "kev",
+        "vex",
+        "vulnerability",
+        "vulnerability-intelligence",
+        "threat-intelligence",
+        "security",
+        "osint",
+        "supplier",
+        "supplier-exposure",
+        "supplier-monitoring",
+        "third-party-risk",
+        "supply-chain",
+        "receipts",
+        "evidence",
+        "audit",
+        "compliance",
+        "nis2",
+        "ivdr",
+        "medical",
+        "knowledge-graph",
+        "advisories",
+        "bsi-wid",
+        "feeds",
+        "web-search",
+        "exploitability"
+      ]
+    }
+  }
 }

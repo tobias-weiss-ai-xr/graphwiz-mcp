@@ -20,13 +20,14 @@
   code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   p code, li code, td code { background: #eef2f6; color: #16202c; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
   ol, ul { padding-left: 1.4rem; }
+  .teaser { background: #eef6fb; border-left: 3px solid #11507a; padding: 0.85rem 1rem; margin: 1.25rem 0; font-size: 0.97rem; }
   footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
 </style>
 </head>
 <body>
 <header>
   <h1>Connect a harness</h1>
-  <p class="sub">One endpoint, one header, one key. Pick your harness, paste the config, and call a tool.</p>
+  <p class="sub">One endpoint, one header, one key. Point the agent at the endpoint and call a tool; add a key when you want usage to persist.</p>
   <nav>
     <a href="index.html">Overview</a>
     <a href="connect.html">Connect</a>
@@ -39,15 +40,23 @@
 </header>
 
 <main>
+  <h2>No key needed to try</h2>
+  <p>The keyless teaser exists so you can see the endpoint answer before you sign up for anything. Point your agent at the endpoint, call a tool, and read the receipt that comes back: no key, no signup, no card. The teaser allows 20 requests per day, free.</p>
+  <p>Fastest path, in Claude Code:</p>
+  <pre><code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code></pre>
+  <p>In any other harness the same endpoint is the agent URL below, with no <code>Authorization</code> header at all. The alias host <code>https://mcp.graphwiz.ai</code> and <code>https://graphwiz.ai/mcp</code> are the same server.</p>
+  <p>Keyless usage does not persist and it does not unlock other facets. Add an email key to keep usage attached to you and to unlock upgrades: get one at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>. The key never changes the endpoint or the transport, so the config you write today stays valid.</p>
+
   <h2>Quickstart</h2>
   <ol>
-    <li>Get a key at <a href="https://graphwiz.ai/mcp">graphwiz.ai/mcp</a>. The free Search tier is instant and needs no account, and the same page upgrades the key to a paid cut. GraphWiz keys look like <code>gw_live_YOUR_KEY</code>.</li>
+    <li>Try it without a key: <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>, then call a tool. 20 requests per day are free.</li>
+    <li>Get a key at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a> to persist usage and unlock upgrades. GraphWiz keys look like <code>gw_live_YOUR_KEY</code>.</li>
     <li>Add the server to your harness with the JSON config below.</li>
     <li>Call any tool in your cut. Every response carries a receipt envelope.</li>
   </ol>
 
   <h3>Direct streamable-HTTP config</h3>
-  <p>Use this when your harness lets you set custom headers on a remote MCP server.</p>
+  <p>Use this when your harness lets you set custom headers on a remote MCP server. The agent endpoint is <code>https://graphwiz.ai/mcp</code>; the browser page for keys and cuts is <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>.</p>
   <pre><code>{
   "mcpServers": {
     "graphwiz": {
@@ -78,10 +87,15 @@
 
   <h3>Auth rules</h3>
   <ul>
-    <li>Header only: <code>Authorization: Bearer gw_live_YOUR_KEY</code> on every request.</li>
+    <li>Header only: <code>Authorization: Bearer gw_live_YOUR_KEY</code> on every request that carries a key.</li>
+    <li>Keyless teaser calls send no header at all and are capped at 20 requests per day.</li>
     <li>Keys are never accepted in URLs. Never place a key in a query string.</li>
     <li>The alias host <code>https://mcp.graphwiz.ai</code> works the same way as <code>https://graphwiz.ai/mcp</code>.</li>
   </ul>
+
+  <div class="teaser">
+    <strong>Browsers versus agents:</strong> <code>https://graphwiz.ai/mcp</code> is the agent endpoint and speaks JSON-RPC over streamable-HTTP. Opening it in a browser returns a 405 because the gateway owns that path for protocol traffic. Humans read <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>; agents keep the <code>/mcp</code> URL in their config.
+  </div>
 
   <h2>Harness matrix</h2>
   <table>
@@ -108,7 +122,7 @@
 </main>
 
 <footer>
-  <p>Keys: <a href="https://graphwiz.ai/mcp">graphwiz.ai/mcp</a>. Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>. Docs: docs.graphwiz.ai.</p>
+  <p>Keys and cuts: <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>. Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>. Docs: docs.graphwiz.ai.</p>
 </footer>
 </body>
 </html>

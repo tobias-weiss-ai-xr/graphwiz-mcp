@@ -17,6 +17,9 @@
   pre { background: #16202c; color: #eef2f6; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
   code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   p code, li code { background: #eef2f6; color: #16202c; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+  table { border-collapse: collapse; width: 90%; max-width: 46rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+  th { background: #f1f5f8; font-weight: 600; }
   ol, ul { padding-left: 1.4rem; }
   footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
 </style>
@@ -37,11 +40,13 @@
 </header>
 
 <main>
-  <p>Endpoint <code>https://graphwiz.ai/mcp</code> (alias <code>https://mcp.graphwiz.ai</code>). Auth: header only, <code>Authorization: Bearer gw_live_YOUR_KEY</code>.</p>
+  <p>Endpoint <code>https://graphwiz.ai/mcp</code> (alias <code>https://mcp.graphwiz.ai</code>). Auth: header only, <code>Authorization: Bearer gw_live_YOUR_KEY</code>. Keys, cuts, and the human page: <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>.</p>
 
   <h2>Setup</h2>
   <h3>Which harnesses work?</h3>
   <p>All thirteen connect-matrix entries work: eight harnesses natively with custom headers (Claude Code, Cursor, Windsurf, Cline, VS Code Copilot, Zed, Pi, OpenCode); the rest (Claude Desktop, Goose, Gemini CLI, Codex, and any other client without header support) go through the <code>mcp-remote</code> shim. The full matrix is on <a href="connect.html">Connect</a>, and per-harness guides live in the GitHub repo under <code>harnesses/</code>.</p>
+  <h3>Do I need a key to try it?</h3>
+  <p>No. The keyless teaser lets you point an agent straight at the endpoint and call a tool with no key, no signup, and no card: 20 requests per day, free. In Claude Code that is one command, <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>; in any other harness, add <code>https://graphwiz.ai/mcp</code> as a streamable-HTTP server and leave the header out. Keyless usage does not persist, so add an email key when you want your usage kept and your caps raised. Get one at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>.</p>
   <h3>Can I put the key in the URL?</h3>
   <p>No. GraphWiz accepts the key only in the <code>Authorization</code> header and rejects key-in-URL requests by design. If your harness cannot send custom headers, use the <code>mcp-remote</code> shim, which injects the header for you:</p>
   <pre><code>export GW_API_KEY=gw_live_YOUR_KEY
@@ -53,12 +58,25 @@ npx mcp-remote https://graphwiz.ai/mcp --header "Authorization: Bearer ${GW_API_
   <p>No. Change the facets on the key, restart your harness session, and the tool list updates. The endpoint, the auth header, and the config all stay the same. See <a href="pricing.html">Pricing</a>.</p>
 
   <h2>Facets and cuts</h2>
+  <h3>What are the cuts, and what does each one cost?</h3>
+  <p>Above the cuts sits the keyless teaser: no key, no signup, 20 requests per day. The cuts are what an email key unlocks:</p>
+  <table>
+    <tr><th>Cut</th><th>Price</th><th>Facets included</th><th>Caps</th></tr>
+    <tr><td>Free</td><td>EUR 0</td><td>Search, <code>article</code>, Receipts demo mode</td><td>Daily caps</td></tr>
+    <tr><td>Dev</td><td>EUR 9/mo</td><td>Search facet</td><td>1000 calls/month</td></tr>
+    <tr><td>Builder</td><td>EUR 19/mo</td><td>Search + Knowledge</td><td>Caps apply</td></tr>
+    <tr><td>Receipts</td><td>EUR 79/mo</td><td>Knowledge + Intel Feeds + Receipts + supplier exposure</td><td>2000 / 1000 / 500 / 200 / 100</td></tr>
+    <tr><td>Full Brilliant</td><td>EUR 149/mo</td><td>All four facets + supplier exposure</td><td>5000 / 2500 / 1000 / 500 / 250</td></tr>
+  </table>
+  <p>Cap figures are calls per month, listed per facet, largest first. Full detail on <a href="pricing.html">Pricing</a>.</p>
   <h3>What can I try for free?</h3>
-  <p>The Free cut (EUR 0) includes <code>web_search</code>, <code>web_fetch</code>, the <code>article</code> tool, and Receipts in demo mode with daily caps. That is enough to connect, send real calls, and inspect the receipt envelope format.</p>
+  <p>Two things. Keyless: point an agent at the endpoint with no key at all and get 20 requests per day. With an email key: the Free cut (EUR 0) includes <code>web_search</code>, <code>web_fetch</code>, the <code>article</code> tool, and Receipts in demo mode with daily caps. That is enough to connect, send real calls, and inspect the receipt envelope format.</p>
   <h3>What happens if I call a tool my cut does not include?</h3>
   <p>The tool is not listed for your key, and a call to it returns an error that names the missing facet.</p>
+  <h3>What does supplier-exposure give me?</h3>
+  <p>Zero-integration supplier monitoring, built on public data. You name a company; the supplier exposure tool resolves it, finds its suppliers and partners in the knowledge graph, and reports which of them are touched by active KEV entries, CVEs, vendor advisories, and BSI-WID advisories. Nothing has to be integrated on your side and nothing is installed in a supplier's network, so the first answer costs one call instead of a rollout. Every call returns the standard receipt envelope, so the advisory record behind each statement is traceable. Supplier exposure is part of the Receipts cut and the Full Brilliant cut, not of Free, Dev, or Builder.</p>
   <h3>Can I mix facets a-la-carte?</h3>
-  <p>Yes. List prices per facet per month: Search EUR 9, Knowledge EUR 15, Feeds EUR 19, Receipts EUR 59. If one of the four preset cuts matches your mix, the cut is the simpler choice because it also carries the combined caps.</p>
+  <p>Yes. List prices per facet per month: Search EUR 9, Knowledge EUR 15, Feeds EUR 19, Receipts EUR 59. If one of the five preset cuts matches your mix, the cut is the simpler choice because it also carries the combined caps.</p>
 
   <h2>Receipts and trust</h2>
   <h3>What exactly comes back with every answer?</h3>
@@ -72,12 +90,12 @@ npx mcp-remote https://graphwiz.ai/mcp --header "Authorization: Bearer ${GW_API_
 
   <h2>Billing and support</h2>
   <h3>How do I get a key, pay, or get a trial?</h3>
-  <p>Keys are self-serve. Get a free Search key at <a href="https://graphwiz.ai/mcp">graphwiz.ai/mcp</a>; it is issued instantly and needs no account. Upgrade to a paid cut from the same page: Builder EUR 19/mo, Receipts EUR 79/mo, Full Brilliant EUR 149/mo. Your key never changes when you upgrade, so the endpoint, the auth header, and your harness config stay exactly as they are.</p>
+  <p>You can start without one: the keyless teaser gives you 20 requests per day with no key and no account. To persist usage and unlock upgrades, get an email key at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>; a free Search key is issued there instantly. Upgrade to a paid cut from the same page: Dev EUR 9/mo, Builder EUR 19/mo, Receipts EUR 79/mo, Full Brilliant EUR 149/mo. Your key never changes when you upgrade, so the endpoint, the auth header, and your harness config stay exactly as they are.</p>
   <p>GitHub issues stay open as a secondary channel for questions, including pricing questions and trials of a paid cut.</p>
 </main>
 
 <footer>
-  <p>Docs: docs.graphwiz.ai. Keys: <a href="https://graphwiz.ai/mcp">graphwiz.ai/mcp</a> (free Search key, instant, no account). Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+  <p>Docs: docs.graphwiz.ai. Keys and cuts: <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a> (free key by email, instant; keyless teaser needs no key at all). Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
 </footer>
 </body>
 </html>
