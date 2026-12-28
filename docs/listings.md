@@ -33,6 +33,11 @@ written from memory and never drifts from the published product facts.
 
 ### Short description (directories with one description field)
 
+For the official MCP Registry only (100-character cap on server.json
+`description`):
+
+> Search, security graph, KEV/CVE feeds, VEX receipts, supplier exposure on the company graph.
+
 > Security and compliance research over MCP: web search, a security knowledge
 > graph, KEV and CVE feeds, and VEX receipts on every call, plus
 > zero-integration supplier monitoring. Every verdict has a receipt.
