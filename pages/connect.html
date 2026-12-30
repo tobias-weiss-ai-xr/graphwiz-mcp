@@ -34,6 +34,7 @@
     <a href="use-cases.html">Use cases</a>
     <a href="pricing.html">Pricing</a>
     <a href="trust.html">Trust</a>
+    <a href="/receipts.html">Receipts</a>
     <a href="faq.html">FAQ</a>
     <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp">GitHub</a>
   </nav>
@@ -45,18 +46,18 @@
   <p>Fastest path, in Claude Code:</p>
   <pre><code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code></pre>
   <p>In any other harness the same endpoint is the agent URL below, with no <code>Authorization</code> header at all. The alias host <code>https://mcp.graphwiz.ai</code> and <code>https://graphwiz.ai/mcp</code> are the same server.</p>
-  <p>Keyless usage does not persist and it does not unlock other facets. Add an email key to keep usage attached to you and to unlock upgrades: get one at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>. The key never changes the endpoint or the transport, so the config you write today stays valid.</p>
+  <p>Keyless usage does not persist and it does not unlock other facets. Add an email key to keep usage attached to you and to unlock upgrades: get one at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>. The key never changes the endpoint or the transport, so the config you write today stays valid.</p>
 
   <h2>Quickstart</h2>
   <ol>
     <li>Try it without a key: <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>, then call a tool. 20 requests per day are free.</li>
-    <li>Get a key at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a> to persist usage and unlock upgrades. GraphWiz keys look like <code>gw_live_YOUR_KEY</code>.</li>
+    <li>Get a key at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a> to persist usage and unlock upgrades. GraphWiz keys look like <code>gw_live_YOUR_KEY</code>.</li>
     <li>Add the server to your harness with the JSON config below.</li>
     <li>Call any tool in your cut. Every response carries a receipt envelope.</li>
   </ol>
 
   <h3>Direct streamable-HTTP config</h3>
-  <p>Use this when your harness lets you set custom headers on a remote MCP server. The agent endpoint is <code>https://graphwiz.ai/mcp</code>; the browser page for keys and cuts is <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>.</p>
+  <p>Use this when your harness lets you set custom headers on a remote MCP server. The agent endpoint is <code>https://graphwiz.ai/mcp</code>; the browser page for keys and cuts is <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>.</p>
   <pre><code>{
   "mcpServers": {
     "graphwiz": {
@@ -94,7 +95,7 @@
   </ul>
 
   <div class="teaser">
-    <strong>Browsers versus agents:</strong> <code>https://graphwiz.ai/mcp</code> is the agent endpoint and speaks JSON-RPC over streamable-HTTP. Opening it in a browser returns a 405 because the gateway owns that path for protocol traffic. Humans read <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>; agents keep the <code>/mcp</code> URL in their config.
+    <strong>Browsers versus agents:</strong> <code>https://graphwiz.ai/mcp</code> is the agent endpoint and speaks JSON-RPC over streamable-HTTP. Opening it in a browser returns a 405 because the gateway owns that path for protocol traffic. Humans read <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>; agents keep the <code>/mcp</code> URL in their config.
   </div>
 
   <h2>Harness matrix</h2>
@@ -122,7 +123,7 @@
 </main>
 
 <footer>
-  <p>Keys and cuts: <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>. Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>. Docs: docs.graphwiz.ai.</p>
+  <p>Keys and cuts: <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>. Questions: open an issue on GitHub. Live provider receipts: <a href="https://docs.graphwiz.ai/receipts.html">docs.graphwiz.ai/receipts.html</a>. Docs: docs.graphwiz.ai.</p>
 </footer>
 </body>
 </html>

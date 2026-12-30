@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipts: GraphWiz</title>
+<style>
+  body { margin: 0; padding: 0 1.25rem 4rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #16202c; background: #fbfcfd; }
+  header, main, footer { max-width: 62rem; margin: 0 auto; }
+  header { padding: 2.5rem 0 1rem; border-bottom: 1px solid #dde3ea; }
+  h1 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+  .sub { color: #4b5b6b; margin: 0 0 1.25rem; }
+  nav a { margin-right: 1.1rem; color: #11507a; text-decoration: none; font-size: 0.95rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 0.6rem; }
+  h3 { font-size: 1.02rem; margin: 1.5rem 0 0.4rem; }
+  table { border-collapse: collapse; width: 90%; max-width: 46rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+  th { background: #f1f5f8; font-weight: 600; }
+  pre { background: #16202c; color: #eef2f6; padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  p code, li code, td code { background: #eef2f6; color: #16202c; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+  ol, ul { padding-left: 1.4rem; }
+  .teaser { background: #eef6fb; border-left: 3px solid #11507a; padding: 0.85rem 1rem; margin: 1.25rem 0; font-size: 0.97rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #dde3ea; font-size: 0.85rem; color: #5b6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Receipts</h1>
+  <p class="sub">A tool answer is only useful if you can show where it came from. Every call, on every facet, returns a receipt envelope next to its result.</p>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="connect.html">Connect</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="trust.html">Trust</a>
+    <a href="/receipts.html">Receipts</a>
+    <a href="faq.html">FAQ</a>
+    <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <h2>The receipt envelope</h2>
+  <p>There is no receipts mode to remember and no second endpoint to call. A result and its envelope arrive in the same response, so if the answer is in your context the receipt is too.</p>
+  <p>The format never varies: one shape for search hits, graph lookups, advisory records, feed deltas, and exploitability statements. A pipeline parses one schema, not one per tool.</p>
+
+  <h2>What the envelope contains</h2>
+  <p>Five fields describe the call itself, and <code>upstream_receipt</code> reaches back to the provider-side fetch that produced the data.</p>
+  <pre><code>{
+  "key_id": "key_7c31e0b4",
+  "facet": "receipts",
+  "tool": "vex_lookup",
+  "took_ms": 341,
+  "ts": "2026-03-18T14:07:52Z",
+  "upstream_receipt": "rcpt_01J8V4QX2M"
+}</code></pre>
+  <table>
+    <tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+    <tr><td><code>key_id</code></td><td>string</td><td>Which key made the call. A short, non-secret identifier, never the full key.</td></tr>
+    <tr><td><code>facet</code></td><td>string</td><td>The facet that served the call, for example <code>search</code> or <code>receipts</code>.</td></tr>
+    <tr><td><code>tool</code></td><td>string</td><td>The tool that produced the result.</td></tr>
+    <tr><td><code>took_ms</code></td><td>integer</td><td>Wall-clock duration in milliseconds.</td></tr>
+    <tr><td><code>ts</code></td><td>string</td><td>UTC timestamp, ISO 8601.</td></tr>
+    <tr><td><code>upstream_receipt</code></td><td>string</td><td>Provider-side reference for the underlying data fetch.</td></tr>
+  </table>
+  <p>The envelope carries no prompt text and no API key, so it can be stored, attached to a report, or handed to a reviewer without redaction.</p>
+
+  <h2>Verification flow</h2>
+  <ol>
+    <li>Call the tool and keep the whole response: the result plus the envelope that sits next to it.</li>
+    <li>Read <code>upstream_receipt</code>, <code>ts</code>, and <code>took_ms</code> from the envelope. Those three values place the fetch on a timeline.</li>
+    <li>Look up the provider receipt for that <code>upstream_receipt</code>. It records the same fetch, the source that was read, and the time the read happened. Match the entry against <code>ts</code> and <code>took_ms</code>.</li>
+    <li>For an exploitability verdict, take the <code>vexpath</code> from the <code>vex_lookup</code> result. It names the VEX statement the verdict came from; confirm that statement is the one the provider receipt fetched.</li>
+    <li>File the result, its envelope, and the provider receipt reference together. A reviewer can then repeat the check without your logs and without ours.</li>
+  </ol>
+  <p>Attribution comes from <code>key_id</code>, <code>facet</code>, and <code>tool</code>. Timing comes from <code>ts</code> and <code>took_ms</code>. Provenance comes from <code>upstream_receipt</code> and, for a verdict, from <code>vexpath</code>. Those three answers cover the audit question: for this decision, what did you know, when did you know it, and can you show it.</p>
+
+  <h2>Limits, stated plainly</h2>
+  <ul>
+    <li>A receipt proves the call happened and names the upstream fetch. It does not, by itself, prove the upstream data was correct.</li>
+    <li>Receipts do not replace your own review of a verdict. They make a review cheap, they do not remove it.</li>
+    <li><code>upstream_receipt</code> identifiers are references, not signed documents.</li>
+  </ul>
+
+  <div class="teaser">
+    <strong>Get a key and a config:</strong> keys, cuts, and the copy-paste harness config live at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>. For the wider trust picture see <a href="trust.html">Trust</a>, and for the tool list per facet see <a href="index.html">Overview</a>.
+  </div>
+</main>
+
+<footer>
+  <p>Keys and cuts: <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>. Questions: open an issue on GitHub. Docs: docs.graphwiz.ai.</p>
+</footer>
+</body>
+</html>

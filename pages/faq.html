@@ -34,19 +34,20 @@
     <a href="use-cases.html">Use cases</a>
     <a href="pricing.html">Pricing</a>
     <a href="trust.html">Trust</a>
+    <a href="/receipts.html">Receipts</a>
     <a href="faq.html">FAQ</a>
     <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp">GitHub</a>
   </nav>
 </header>
 
 <main>
-  <p>Endpoint <code>https://graphwiz.ai/mcp</code> (alias <code>https://mcp.graphwiz.ai</code>). Auth: header only, <code>Authorization: Bearer gw_live_YOUR_KEY</code>. Keys, cuts, and the human page: <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>.</p>
+  <p>Endpoint <code>https://graphwiz.ai/mcp</code> (alias <code>https://mcp.graphwiz.ai</code>). Auth: header only, <code>Authorization: Bearer gw_live_YOUR_KEY</code>. Keys, cuts, and the human page: <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>.</p>
 
   <h2>Setup</h2>
   <h3>Which harnesses work?</h3>
   <p>All thirteen connect-matrix entries work: eight harnesses natively with custom headers (Claude Code, Cursor, Windsurf, Cline, VS Code Copilot, Zed, Pi, OpenCode); the rest (Claude Desktop, Goose, Gemini CLI, Codex, and any other client without header support) go through the <code>mcp-remote</code> shim. The full matrix is on <a href="connect.html">Connect</a>, and per-harness guides live in the GitHub repo under <code>harnesses/</code>.</p>
   <h3>Do I need a key to try it?</h3>
-  <p>No. The keyless teaser lets you point an agent straight at the endpoint and call a tool with no key, no signup, and no card: 20 requests per day, free. In Claude Code that is one command, <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>; in any other harness, add <code>https://graphwiz.ai/mcp</code> as a streamable-HTTP server and leave the header out. Keyless usage does not persist, so add an email key when you want your usage kept and your caps raised. Get one at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>.</p>
+  <p>No. The keyless teaser lets you point an agent straight at the endpoint and call a tool with no key, no signup, and no card: 20 requests per day, free. In Claude Code that is one command, <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>; in any other harness, add <code>https://graphwiz.ai/mcp</code> as a streamable-HTTP server and leave the header out. Keyless usage does not persist, so add an email key when you want your usage kept and your caps raised. Get one at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>.</p>
   <h3>Can I put the key in the URL?</h3>
   <p>No. GraphWiz accepts the key only in the <code>Authorization</code> header and rejects key-in-URL requests by design. If your harness cannot send custom headers, use the <code>mcp-remote</code> shim, which injects the header for you:</p>
   <pre><code>export GW_API_KEY=gw_live_YOUR_KEY
@@ -82,7 +83,7 @@ npx mcp-remote https://graphwiz.ai/mcp --header "Authorization: Bearer ${GW_API_
   <h3>What exactly comes back with every answer?</h3>
   <p>A receipt envelope: <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, <code>upstream_receipt</code>. Same shape on every tool. Details on <a href="trust.html">Trust</a>.</p>
   <h3>How do I verify a receipt?</h3>
-  <p>Take the <code>upstream_receipt</code> from your response and find the matching entry at <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>. The entry confirms the underlying fetch and its time, independently of your logs.</p>
+  <p>Take the <code>upstream_receipt</code> from your response and find the matching entry at <a href="https://docs.graphwiz.ai/receipts.html">docs.graphwiz.ai/receipts.html</a>. The entry confirms the underlying fetch and its time, independently of your logs.</p>
   <h3>Does a receipt prove the upstream data was correct?</h3>
   <p>No, and we say so plainly: a receipt proves the call happened and names the upstream fetch. It makes review cheap; it does not replace review.</p>
   <h3>Is the receipt safe to store or forward?</h3>
@@ -90,12 +91,12 @@ npx mcp-remote https://graphwiz.ai/mcp --header "Authorization: Bearer ${GW_API_
 
   <h2>Billing and support</h2>
   <h3>How do I get a key, pay, or get a trial?</h3>
-  <p>You can start without one: the keyless teaser gives you 20 requests per day with no key and no account. To persist usage and unlock upgrades, get an email key at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>; a free Search key is issued there instantly. Upgrade to a paid cut from the same page: Dev EUR 9/mo, Builder EUR 19/mo, Receipts EUR 79/mo, Full Brilliant EUR 149/mo. Your key never changes when you upgrade, so the endpoint, the auth header, and your harness config stay exactly as they are.</p>
+  <p>You can start without one: the keyless teaser gives you 20 requests per day with no key and no account. To persist usage and unlock upgrades, get an email key at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>; a free Search key is issued there instantly. Upgrade to a paid cut from the same page: Dev EUR 9/mo, Builder EUR 19/mo, Receipts EUR 79/mo, Full Brilliant EUR 149/mo. Your key never changes when you upgrade, so the endpoint, the auth header, and your harness config stay exactly as they are.</p>
   <p>GitHub issues stay open as a secondary channel for questions, including pricing questions and trials of a paid cut.</p>
 </main>
 
 <footer>
-  <p>Docs: docs.graphwiz.ai. Keys and cuts: <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a> (free key by email, instant; keyless teaser needs no key at all). Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+  <p>Docs: docs.graphwiz.ai. Keys and cuts: <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a> (free key by email, instant; keyless teaser needs no key at all). Questions: open an issue on GitHub. Live provider receipts: <a href="https://docs.graphwiz.ai/receipts.html">docs.graphwiz.ai/receipts.html</a>.</p>
 </footer>
 </body>
 </html>
