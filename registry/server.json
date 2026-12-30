@@ -3,8 +3,8 @@
   "name": "ai.graphwiz/mcp",
   "title": "GraphWiz",
   "description": "Search, security graph, KEV/CVE feeds, VEX receipts, supplier exposure on the company graph.",
-  "version": "1.2.0",
-  "websiteUrl": "https://graphwiz.ai/connect",
+  "version": "1.2.1",
+  "websiteUrl": "https://docs.graphwiz.ai/connect.html",
   "repository": {
     "url": "https://github.com/tobias-weiss-ai-xr/graphwiz-mcp",
     "source": "github"
@@ -23,7 +23,7 @@
       ],
       "variables": {
         "graphwiz_api_key": {
-          "description": "Your GraphWiz API key (starts with gw_live_). Get a free key by email, no account needed, at https://graphwiz.ai/connect. Optional: without a key the keyless teaser allows 20 requests per day.",
+          "description": "Your GraphWiz API key (starts with gw_live_). Get a free key by email, no account needed, at https://docs.graphwiz.ai/connect.html. Optional: without a key the keyless teaser allows 20 requests per day.",
           "isRequired": true,
           "isSecret": true
         }
@@ -58,7 +58,12 @@
         "bsi-wid",
         "feeds",
         "web-search",
-        "exploitability"
+        "exploitability",
+        "watchlist",
+        "monitoring",
+        "alerts",
+        "evidence-bundle",
+        "mcp-server"
       ]
     }
   }
