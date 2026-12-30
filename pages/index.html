@@ -37,6 +37,7 @@
     <a href="use-cases.html">Use cases</a>
     <a href="pricing.html">Pricing</a>
     <a href="trust.html">Trust</a>
+    <a href="/receipts.html">Receipts</a>
     <a href="faq.html">FAQ</a>
     <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp">GitHub</a>
   </nav>
@@ -46,7 +47,7 @@
   <h2>No key needed to try</h2>
   <p>Point your agent at the endpoint and call a tool. No key, no signup, no card: the keyless teaser gives you 20 requests per day, free.</p>
   <pre><code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code></pre>
-  <p>Any other harness works the same way: add <code>https://graphwiz.ai/mcp</code> as a streamable-HTTP server and leave the header out. Keyless usage does not persist, so add an email key when you want your usage kept and higher caps unlocked. Keys and cuts live on the human page, <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>; the <code>/mcp</code> URL above is the agent endpoint and answers JSON-RPC, not browsers.</p>
+  <p>Any other harness works the same way: add <code>https://graphwiz.ai/mcp</code> as a streamable-HTTP server and leave the header out. Keyless usage does not persist, so add an email key when you want your usage kept and higher caps unlocked. Keys and cuts live on the human page, <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>; the <code>/mcp</code> URL above is the agent endpoint and answers JSON-RPC, not browsers.</p>
 
   <h2>Facets</h2>
   <table>
@@ -60,17 +61,17 @@
 
   <h2>One endpoint, any combination</h2>
   <p>Endpoint <code>https://graphwiz.ai/mcp</code> (alias <code>https://mcp.graphwiz.ai</code>). Auth is header only: <code>Authorization: Bearer gw_live_YOUR_KEY</code>. Keys are never accepted in URLs. Facets are combinable, so a single key can carry Search and Knowledge, or Knowledge with Feeds and Receipts.</p>
-  <p>Every response carries the same envelope: <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, <code>upstream_receipt</code>. Live provider receipts are published at <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+  <p>Every response carries the same envelope: <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, <code>upstream_receipt</code>. Live provider receipts are published at <a href="https://docs.graphwiz.ai/receipts.html">docs.graphwiz.ai/receipts.html</a>.</p>
 
   <h2>Start here</h2>
-  <p>Copy the config for your harness, send one call, and read the receipt that comes back. The keyless path takes one command and gives you 20 requests per day; a free Search key by email is issued instantly at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>, no account needed, and it is the way to persist usage and unlock upgrades.</p>
+  <p>Copy the config for your harness, send one call, and read the receipt that comes back. The keyless path takes one command and gives you 20 requests per day; a free Search key by email is issued instantly at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>, no account needed, and it is the way to persist usage and unlock upgrades.</p>
   <a class="cta" href="connect.html">Connect your harness</a>
-  <a class="cta" href="https://graphwiz.ai/connect">Get a free key</a>
+  <a class="cta" href="https://docs.graphwiz.ai/connect.html">Get a free key</a>
   <a class="cta secondary" href="pricing.html">See the cuts</a>
 </main>
 
 <footer>
-  <p>Docs: docs.graphwiz.ai. Get a free key at <a href="https://graphwiz.ai/connect">graphwiz.ai/connect</a>. Questions: open an issue on GitHub. Live provider receipts: <a href="https://graphwiz.ai/receipts">graphwiz.ai/receipts</a>.</p>
+  <p>Docs: docs.graphwiz.ai. Get a free key at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>. Questions: open an issue on GitHub. Live provider receipts: <a href="https://docs.graphwiz.ai/receipts.html">docs.graphwiz.ai/receipts.html</a>.</p>
 </footer>
 </body>
 </html>
