@@ -38,26 +38,30 @@
 
 <main>
   <h2>The five cuts</h2>
-  <p>Before the cuts there is the keyless teaser: no key, no signup, 20 requests per day free, and usage does not persist until you add an email key. The cuts are what an email key unlocks:</p>
+  <p>Before the cuts there is the keyless teaser: no key needed, no signup, 20 calls per day on the Search tools, free, and usage does not persist until you add an email key. The cuts are what an email key unlocks:</p>
   <table>
     <tr><th>Cut</th><th>Price</th><th>Facets included</th><th>Monthly caps</th><th>Notes</th></tr>
     <tr><td>Free</td><td>EUR 0</td><td>Search, <code>article</code>, Receipts demo mode</td><td>Daily caps apply</td><td>Email key, usage persists</td></tr>
-    <tr><td>Dev</td><td>EUR 9/mo</td><td>Search facet</td><td>1000 calls</td><td>Search only, paid, with a monthly pool instead of daily caps</td></tr>
+    <tr><td>Dev</td><td>EUR 9/mo</td><td>Search + Knowledge + Intel Feeds</td><td>1000 calls</td><td>KEV and CVE lookups included: <code>kev_browse</code>, <code>cve_lookup</code>; monthly pool instead of daily caps</td></tr>
     <tr><td>Builder</td><td>EUR 19/mo</td><td>Search + Knowledge</td><td>Caps apply</td><td>Research and lookup</td></tr>
     <tr><td>Receipts</td><td>EUR 79/mo</td><td>Knowledge + Intel Feeds + Receipts + supplier exposure</td><td>2000 / 1000 / 500 / 200 / 100</td><td>Evidence work, feed deltas, exploitability lookups, supplier monitoring</td></tr>
     <tr><td>Full Brilliant</td><td>EUR 149/mo</td><td>All four facets + supplier exposure</td><td>5000 / 2500 / 1000 / 500 / 250</td><td>Highest caps of any cut</td></tr>
   </table>
-  <p>Cap figures are calls per month and are listed per facet, largest first. The Dev cut is the entry point when you only need search: EUR 9 a month for 1000 calls, and the same key upgrades to any other cut without a config change.</p>
+  <p>Cap figures are calls per month and are listed per facet, largest first. The Dev cut is the entry point when you need search plus quick lookups: EUR 9 a month for a 1000-call pool across Search, Knowledge, and Intel Feeds, so <code>kev_browse</code> and <code>cve_lookup</code> answer the KEV and CVE questions on the same key. The same key upgrades to any other cut without a config change.</p>
 
   <h2>What each cut includes</h2>
   <table>
     <tr><th>Cut</th><th>Tools</th></tr>
     <tr><td>Free</td><td><code>web_search</code>, <code>web_fetch</code>, <code>article</code>, Receipts demo mode</td></tr>
-    <tr><td>Dev</td><td><code>web_search</code>, <code>web_fetch</code></td></tr>
+    <tr><td>Dev</td><td><code>web_search</code>, <code>web_fetch</code>, <code>cve_lookup</code>, <code>article</code>, <code>kev_browse</code>, <code>feed_since</code></td></tr>
     <tr><td>Builder</td><td><code>web_search</code>, <code>web_fetch</code>, <code>kg_search</code>, <code>cve_lookup</code>, <code>article</code></td></tr>
     <tr><td>Receipts</td><td><code>kg_search</code>, <code>cve_lookup</code>, <code>article</code>, <code>kev_browse</code>, <code>feed_since</code>, <code>vex_lookup</code>, supplier exposure</td></tr>
     <tr><td>Full Brilliant</td><td><code>web_search</code>, <code>web_fetch</code>, <code>kg_search</code>, <code>cve_lookup</code>, <code>article</code>, <code>kev_browse</code>, <code>feed_since</code>, <code>vex_lookup</code>, supplier exposure</td></tr>
   </table>
+  <p><code>kg_search</code> is never free: it is not part of the keyless teaser, Free, or Dev, and it starts with the Builder cut.</p>
+
+  <h2>Watch and evidence bundles: planned, not on any cut yet</h2>
+  <p>Watch and evidence bundles are on the roadmap, not on the menu: <code>watch_add</code>, <code>watch_list</code>, <code>bundle_create</code>, <code>bundle_get</code>, and <code>bundle_verify</code> are planned and not included in any cut yet, so no cut buys them today. When they ship, this page will name the cut that carries them.</p>
 
   <h2>Supplier exposure</h2>
   <p>Supplier exposure is zero-integration supplier monitoring. You give it a company, it resolves that company in the knowledge graph, walks the graph for its suppliers and partners, and reports which of them are touched by active KEV entries, CVEs, vendor advisories, and BSI-WID advisories. There is nothing to integrate: no connector, no inventory upload, no agent installed in the supplier's network. The answers come from public data and the same graph the other tools read, and each call returns the standard receipt envelope so a reviewer can trace which advisory record a statement rests on.</p>
@@ -84,7 +88,7 @@
   <p>Minimal zero-dependency clients for bash, Python, TypeScript, Go, and Rust live in the repo under <code>examples/clients/</code>; <a href="https://github.com/tobias-weiss-ai-xr/graphwiz-mcp/blob/main/languages.md">languages.md</a> shows the wire protocol they all speak.</p>
 
   <div class="note">
-    <strong>Try first, pay second:</strong> no key needed to try. Point the agent at the endpoint, <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>, and you get 20 requests per day free. When you want usage to persist or a cut with higher caps, get an email key at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a> and upgrade from the same page: Dev EUR 9/mo, Builder EUR 19/mo, Receipts EUR 79/mo, Full Brilliant EUR 149/mo. Your key stays the same across cuts, so an upgrade is one change on the key you already have: no new endpoint, no new config, no re-onboarding. GitHub issues remain the place for pricing questions.
+    <strong>Try first, pay second:</strong> no key needed to try. Point the agent at the endpoint, <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>, and you get 20 calls per day on the Search tools, free. When you want usage to persist or a cut with higher caps, get an email key at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a> and upgrade from the same page: Dev EUR 9/mo (Search, Knowledge, and Intel Feeds, including <code>kev_browse</code> and <code>cve_lookup</code>), Builder EUR 19/mo, Receipts EUR 79/mo, Full Brilliant EUR 149/mo. Your key stays the same across cuts, so an upgrade is one change on the key you already have: no new endpoint, no new config, no re-onboarding. GitHub issues remain the place for pricing questions.
   </div>
 </main>
 

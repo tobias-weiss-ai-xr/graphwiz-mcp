@@ -45,16 +45,16 @@
 
 <main>
   <h2>No key needed to try</h2>
-  <p>Point your agent at the endpoint and call a tool. No key, no signup, no card: the keyless teaser gives you 20 requests per day, free.</p>
+  <p>Point your agent at the endpoint and call a tool. No key, no signup, no card: the keyless teaser gives you 20 calls per day on the Search tools, free, and no key is needed.</p>
   <pre><code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code></pre>
   <p>Any other harness works the same way: add <code>https://graphwiz.ai/mcp</code> as a streamable-HTTP server and leave the header out. Keyless usage does not persist, so add an email key when you want your usage kept and higher caps unlocked. Keys and cuts live on the human page, <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>; the <code>/mcp</code> URL above is the agent endpoint and answers JSON-RPC, not browsers.</p>
 
   <h2>Facets</h2>
   <table>
     <tr><th>Facet</th><th>Tools</th><th>Access</th></tr>
-    <tr><td>Search</td><td><code>web_search</code>, <code>web_fetch</code></td><td>Keyless teaser, then Free tier</td></tr>
-    <tr><td>Knowledge</td><td><code>kg_search</code>, <code>cve_lookup</code>, <code>article</code></td><td><code>article</code> is free on every cut, the other two need a paid cut</td></tr>
-    <tr><td>Intel Feeds</td><td><code>kev_browse</code>, <code>feed_since</code></td><td>Paid cuts only</td></tr>
+    <tr><td>Search</td><td><code>web_search</code>, <code>web_fetch</code></td><td>Keyless teaser (20 calls/day), then Free tier</td></tr>
+    <tr><td>Knowledge</td><td><code>kg_search</code>, <code>cve_lookup</code>, <code>article</code></td><td><code>article</code> is free on every cut, <code>cve_lookup</code> starts with the Dev cut, <code>kg_search</code> with Builder</td></tr>
+    <tr><td>Intel Feeds</td><td><code>kev_browse</code>, <code>feed_since</code></td><td>Starts with the Dev cut, then Receipts and Full Brilliant</td></tr>
     <tr><td>Receipts</td><td><code>vex_lookup</code></td><td>Paid cuts only, further evidence tools planned</td></tr>
     <tr><td>Supplier exposure</td><td>Zero-integration supplier monitoring</td><td>Receipts and Full Brilliant cuts</td></tr>
   </table>
@@ -64,7 +64,7 @@
   <p>Every response carries the same envelope: <code>key_id</code>, <code>facet</code>, <code>tool</code>, <code>took_ms</code>, <code>ts</code>, <code>upstream_receipt</code>. Live provider receipts are published at <a href="https://docs.graphwiz.ai/receipts.html">docs.graphwiz.ai/receipts.html</a>.</p>
 
   <h2>Start here</h2>
-  <p>Copy the config for your harness, send one call, and read the receipt that comes back. The keyless path takes one command and gives you 20 requests per day; a free Search key by email is issued instantly at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>, no account needed, and it is the way to persist usage and unlock upgrades.</p>
+  <p>Copy the config for your harness, send one call, and read the receipt that comes back. The keyless path takes one command, needs no key, and gives you 20 calls per day on the Search tools; a free Search key by email is issued instantly at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a>, no account needed, and it is the way to persist usage and unlock upgrades.</p>
   <a class="cta" href="connect.html">Connect your harness</a>
   <a class="cta" href="https://docs.graphwiz.ai/connect.html">Get a free key</a>
   <a class="cta secondary" href="pricing.html">See the cuts</a>
