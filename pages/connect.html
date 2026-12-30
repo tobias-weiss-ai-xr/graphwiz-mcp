@@ -42,7 +42,7 @@
 
 <main>
   <h2>No key needed to try</h2>
-  <p>The keyless teaser exists so you can see the endpoint answer before you sign up for anything. Point your agent at the endpoint, call a tool, and read the receipt that comes back: no key, no signup, no card. The teaser allows 20 requests per day, free.</p>
+  <p>The keyless teaser exists so you can see the endpoint answer before you sign up for anything. Point your agent at the endpoint, call a tool, and read the receipt that comes back: no key, no signup, no card. The teaser allows 20 calls per day on the Search tools, free.</p>
   <p>Fastest path, in Claude Code:</p>
   <pre><code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code></pre>
   <p>In any other harness the same endpoint is the agent URL below, with no <code>Authorization</code> header at all. The alias host <code>https://mcp.graphwiz.ai</code> and <code>https://graphwiz.ai/mcp</code> are the same server.</p>
@@ -50,7 +50,7 @@
 
   <h2>Quickstart</h2>
   <ol>
-    <li>Try it without a key: <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>, then call a tool. 20 requests per day are free.</li>
+    <li>Try it without a key: <code>claude mcp add --transport http graphwiz https://mcp.graphwiz.ai</code>, then call a tool. 20 calls per day are free, Search tools only.</li>
     <li>Get a key at <a href="https://docs.graphwiz.ai/connect.html">docs.graphwiz.ai/connect.html</a> to persist usage and unlock upgrades. GraphWiz keys look like <code>gw_live_YOUR_KEY</code>.</li>
     <li>Add the server to your harness with the JSON config below.</li>
     <li>Call any tool in your cut. Every response carries a receipt envelope.</li>
@@ -89,7 +89,7 @@
   <h3>Auth rules</h3>
   <ul>
     <li>Header only: <code>Authorization: Bearer gw_live_YOUR_KEY</code> on every request that carries a key.</li>
-    <li>Keyless teaser calls send no header at all and are capped at 20 requests per day.</li>
+    <li>Keyless teaser calls send no header at all and are capped at 20 calls per day per hashed IP, 5 calls per minute, Search tools only.</li>
     <li>Keys are never accepted in URLs. Never place a key in a query string.</li>
     <li>The alias host <code>https://mcp.graphwiz.ai</code> works the same way as <code>https://graphwiz.ai/mcp</code>.</li>
   </ul>
