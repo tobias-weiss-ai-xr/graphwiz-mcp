@@ -32,13 +32,13 @@ verify a verdict, you have a receipt for why not.
 
 - Free tier: web search, the `article` tool, and a capped receipts demo.
   EUR 0, no card.
-- Cuts start at EUR 19/mo if you need the knowledge graph and beyond.
-  Full list in [cuts.md](cuts.md).
+- Cuts start at EUR 9/mo (Dev cut, Search only). EUR 19/mo unlocks the
+  knowledge graph and beyond. Full list in [cuts.md](cuts.md).
 
 ## What you get
 
-- **Four facets, one key**: Search, Knowledge, Intel Feeds, Receipts.
-  Details in [facets.md](facets.md).
+- **Five facets, one key**: Search, Knowledge, Intel Feeds, Receipts,
+  Supplier. Details in [facets.md](facets.md).
 - **A free tier to start**: `web_search`, `web_fetch`, and `article` on the
   Free cut, EUR 0, plus a capped receipts demo so you can inspect the
   envelope before paying anything.
@@ -182,7 +182,7 @@ Every response ends with a receipt envelope.
 
 ## Facets
 
-One product, four combinable facets. See [facets.md](facets.md) for tools
+One product, five combinable facets. See [facets.md](facets.md) for tools
 and behavior, and [cuts.md](cuts.md) for preset cuts and pricing.
 
 | Facet | Tools | Notes |
@@ -191,6 +191,7 @@ and behavior, and [cuts.md](cuts.md) for preset cuts and pricing.
 | Knowledge | `kg_search`, `cve_lookup`, `article` | `article` is free on every cut; `kg_search` and `cve_lookup` are paid |
 | Intel Feeds | `kev_browse`, `feed_since` | KEV browsing and feed deltas |
 | Receipts | `vex_lookup` | Further evidence tools planned |
+| Supplier | `supplier-exposure` | Receipts and Full Brilliant only, never Free or Dev |
 
 ## Trust surface
 
@@ -204,12 +205,14 @@ answer back to the same upstream evidence.
 | Cut | Price | What you get |
 | --- | --- | --- |
 | Free | EUR 0 | Search, `article`, capped receipts demo |
+| Dev | EUR 9/mo | Search |
 | Builder | EUR 19/mo | Search + Knowledge |
-| Receipts | EUR 79/mo | Knowledge + Feeds + Receipts |
+| Receipts | EUR 79/mo | Knowledge + Feeds + Receipts + Supplier |
 | Full Brilliant | EUR 149/mo | Every facet |
 
 A-la-carte list prices: Search EUR 9, Knowledge EUR 15, Feeds EUR 19,
-Receipts EUR 59. Details in [cuts.md](cuts.md).
+Receipts EUR 59. Supplier is not sold standalone, it ships with Receipts and
+Full Brilliant. Details in [cuts.md](cuts.md).
 
 ## Support
 
