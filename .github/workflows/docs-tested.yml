@@ -50,16 +50,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify MCP endpoint (unauthenticated)
+      - name: Verify MCP endpoint (unauthenticated keyless teaser)
         run: |
           echo "Testing unauthenticated request to MCP endpoint..."
+          # Keyless era (gwmcp-grow-r1, 2026-12-28): an unauthenticated POST with
+          # no Authorization header gets the keyless teaser (search-only,
+          # 20/day/IP), so initialize and a search tools/call return 200. A
+          # bogus key gets 401. The old expectation (401 for no header) is
+          # stale — the gateway is keyless-by-design now.
           HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST https://graphwiz.ai/mcp -H "Accept: application/json, text/event-stream" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"initialize","params":{},"id":1}')
           echo "HTTP status code: $HTTP_CODE"
-          if [ "$HTTP_CODE" != "401" ]; then
-            echo "ERROR: Expected 401 Unauthorized for unauthenticated request, got $HTTP_CODE"
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "ERROR: Expected 200 (keyless teaser) for unauthenticated request, got $HTTP_CODE"
             exit 1
           fi
-          echo "OK: Unauthenticated request correctly returns 401"
+          echo "OK: Unauthenticated request correctly returns 200 (keyless teaser)"
+
+      - name: Verify MCP endpoint (bogus key rejected)
+        run: |
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST https://graphwiz.ai/mcp -H "Accept: application/json, text/event-stream" -H "Content-Type: application/json" -H "Authorization: Bearer gw_live_bogus" -d '{"jsonrpc":"2.0","method":"initialize","params":{},"id":1}')
+          echo "HTTP status code: $HTTP_CODE"
+          if [ "$HTTP_CODE" != "401" ]; then
+            echo "ERROR: Expected 401 for a bogus key, got $HTTP_CODE"
+            exit 1
+          fi
+          echo "OK: Bogus key correctly rejected with 401"
 
       - name: Verify MCP endpoint (authenticated)
         run: |
