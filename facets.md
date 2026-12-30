@@ -1,8 +1,10 @@
 # Facets and tools
 
-GraphWiz is one MCP server with four facets. A facet is a group of related
-tools, and every facet is usable on its own. A key can carry several facets
-at once, so you combine them in any mix your cut includes.
+GraphWiz is one MCP server whose tools are grouped into facets. A facet is
+a group of related tools, and every facet is usable on its own. A key can
+carry several facets at once, so you combine them in any mix your cut
+includes. The facets are Search, Knowledge, Intel Feeds, Receipts, and
+Supplier.
 
 - Endpoint: `https://graphwiz.ai/mcp` (alias `https://mcp.graphwiz.ai`)
 - Protocol: streamable-HTTP MCP
@@ -15,8 +17,10 @@ at once, so you combine them in any mix your cut includes.
 | "What does the web say about this?" | Search | Free |
 | "What do we already know about this product or actor?" | Knowledge | Builder and up |
 | "Is this CVE in the exploited catalog?" | Intel Feeds (`kev_browse` on the CISA KEV catalog) | Receipts and up |
+| "Is this supplier or partner exposed?" | Supplier (`supplier-exposure`) | Receipts and up |
 | "Can I prove this verdict to a reviewer?" | Receipts | Receipts and up |
 | "Give me the reference background on a topic" | Knowledge, `article` tool | Free |
+| "Tell me when something I watch changes" | Watch (planned, not yet on the live gateway) | not mapped to a cut yet |
 
 | Facet | Tools | Access |
 | --- | --- | --- |
@@ -24,10 +28,14 @@ at once, so you combine them in any mix your cut includes.
 | Knowledge | `kg_search`, `cve_lookup`, `article` | `article` is free on every cut, the other two need a paid cut |
 | Intel Feeds | `kev_browse`, `feed_since` | CISA KEV catalog and feed deltas, paid cuts only |
 | Receipts | `vex_lookup` | Paid cuts only, further evidence tools are planned |
+| Supplier | `supplier-exposure` | Receipts and Full Brilliant only, never Free, keyless, or Dev |
+
+The Supplier facet has one tool, and the Receipts cut includes it, so the
+Receipts and Full Brilliant cuts both carry `supplier-exposure`.
 
 Free tier summary, stated plainly: `web_search`, `web_fetch`, and `article`
 work on the Free cut. `kg_search`, `cve_lookup`, `kev_browse`, `feed_since`,
-and `vex_lookup` require a paid cut.
+`vex_lookup`, and `supplier-exposure` require a paid cut.
 
 ## Receipt envelope
 
@@ -206,6 +214,85 @@ receipt envelope.
 
 Further evidence tools for this facet are planned. They are not part of the
 current tool list.
+
+## Supplier
+
+Supplier answers the company question. Name a company and the tool resolves
+it in the knowledge graph, walks the graph for its suppliers and partners,
+and reports which of them are touched by active KEV entries, CVEs, vendor
+advisories, or BSI-WID advisories, most severe first. Everything comes from
+public data: no connector, no inventory upload, and nothing installed in a
+supplier's network, so the first answer costs one call instead of a rollout.
+Use it for the NIS2 and IVDR shape of question, where the exposure sits in
+someone else's stack.
+
+### `supplier-exposure`
+
+Monitors a company's supply-chain security exposure from public data alone:
+suppliers and partners with active KEV, CVE, vendor or BSI-WID advisories,
+most severe first. Returns a receipt envelope.
+
+Argument sketch:
+
+| Argument | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `company` | string | yes | The company to check, for example `Siemens Healthineers`. |
+
+Working call:
+
+```json
+{
+  "name": "supplier-exposure",
+  "arguments": {
+    "company": "Siemens Healthineers"
+  }
+}
+```
+
+Returns: a ranked exposure list, one entry per supplier or partner with the
+advisories that touch it and the most severe first, plus the receipt
+envelope.
+
+Access: Receipts (EUR 79/mo) and Full Brilliant (EUR 149/mo). Supplier
+exposure is never available on the Free cut, the keyless teaser, or the Dev
+cut, so there is no free path to it.
+
+## Watch and Evidence bundles (planned)
+
+Status, stated plainly: these seven tools are designed and implemented in
+the GraphWiz server, but they are not yet routed through the live gateway.
+They have no entry in facets.json or cuts.json yet, so no key lists them
+and no cut includes them. They are documented here so the direction is
+visible, not so you can call them.
+
+Two ideas sit behind them:
+
+- Watch is retention. You watch a vendor, a product, or a single CVE once,
+  then pull only what changed since your last run.
+- Bundles are evidence packaging on top of receipts. A chain of receipts
+  becomes one signed, shareable object that a reviewer can re-verify.
+
+The seven tools:
+
+- `watch_add`: create a persistent watch over KEV data for a vendor, a
+  product, or a single CVE.
+- `watch_list`: list the watches your key carries.
+- `watch_delete`: remove a watch you no longer need.
+- `alerts_since`: return the delta alerts for your watches since a
+  timestamp; each alert carries its own receipt.
+- `bundle_create`: package a chain of receipts into one signed, shareable
+  evidence bundle.
+- `bundle_get`: fetch a stored bundle by its identifier.
+- `bundle_verify`: re-verify a bundle against the receipt log, per receipt
+  ok or missing, plus a signature check.
+
+Design intent: watch gives a question a memory, watch a vendor, product, or
+CVE, then pull the deltas with `alerts_since`; bundles give a verdict a
+container, `bundle_create` then `bundle_verify`, so a reviewer re-checks the
+chain instead of trusting the messenger. When these tools reach the gateway
+they will return the same receipt envelope as every other tool, and this
+page gets the cut mapping, argument sketches, and working calls for each
+of them.
 
 ## Combining facets in one workflow
 
