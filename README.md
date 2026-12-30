@@ -30,18 +30,22 @@ verify a verdict, you have a receipt for why not.
 
 ## What it costs to try
 
-- Free tier: web search, the `article` tool, and a capped receipts demo.
-  EUR 0, no card.
-- Cuts start at EUR 9/mo (Dev cut, Search only). EUR 19/mo unlocks the
-  knowledge graph and beyond. Full list in [cuts.md](cuts.md).
+- Free tier: web search plus the free `article` tool. EUR 0, no card.
+- Cuts start at EUR 9/mo: the Dev cut carries Search, the Knowledge
+  lookups, and Intel Feeds, so `cve_lookup` and `kev_browse` answer the CVE
+  and KEV questions at the entry price. EUR 19/mo (Builder) adds the
+  knowledge graph with `kg_search`. Full list in [cuts.md](cuts.md).
 
 ## What you get
 
 - **Five facets, one key**: Search, Knowledge, Intel Feeds, Receipts,
   Supplier. Details in [facets.md](facets.md).
 - **A free tier to start**: `web_search`, `web_fetch`, and `article` on the
-  Free cut, EUR 0, plus a capped receipts demo so you can inspect the
-  envelope before paying anything.
+  Free cut, EUR 0, and every call returns the receipt envelope, so you can
+  inspect the format before paying anything.
+- **The CVE and KEV lookups at EUR 9**: `cve_lookup` and `kev_browse` ride
+  the Dev cut, so the advisory record and the exploited-catalog check are
+  entry-price tools. `kg_search`, the graph tool, starts at Builder.
 - **Receipts on every call**: `key_id`, `facet`, `tool`, `took_ms`, `ts`,
   `upstream_receipt`, verifiable at `https://graphwiz.ai/receipts`.
 - **Thirteen harness guides** plus ready-made configs in `examples/`, and
@@ -188,8 +192,8 @@ and behavior, and [cuts.md](cuts.md) for preset cuts and pricing.
 | Facet | Tools | Notes |
 | --- | --- | --- |
 | Search | `web_search`, `web_fetch` | Free, included in the free tier |
-| Knowledge | `kg_search`, `cve_lookup`, `article` | `article` is free on every cut; `kg_search` and `cve_lookup` are paid |
-| Intel Feeds | `kev_browse`, `feed_since` | KEV browsing and feed deltas |
+| Knowledge | `kg_search`, `cve_lookup`, `article` | `article` is free on every cut; `cve_lookup` starts at Dev, `kg_search` starts at Builder |
+| Intel Feeds | `kev_browse`, `feed_since` | KEV browsing and feed deltas, Dev and up |
 | Receipts | `vex_lookup` | Further evidence tools planned |
 | Supplier | `supplier-exposure` | Receipts and Full Brilliant only, never Free or Dev |
 
@@ -204,10 +208,10 @@ answer back to the same upstream evidence.
 
 | Cut | Price | What you get |
 | --- | --- | --- |
-| Free | EUR 0 | Search, `article`, capped receipts demo |
-| Dev | EUR 9/mo | Search |
-| Builder | EUR 19/mo | Search + Knowledge |
-| Receipts | EUR 79/mo | Knowledge + Feeds + Receipts + Supplier |
+| Free | EUR 0 | Search, plus the free `article` tool |
+| Dev | EUR 9/mo | Search + Knowledge + Intel Feeds, with `cve_lookup`, `kev_browse`, and `feed_since` |
+| Builder | EUR 19/mo | Search + Knowledge, adds `kg_search` |
+| Receipts | EUR 79/mo | Search + Knowledge + Feeds + Receipts + Supplier |
 | Full Brilliant | EUR 149/mo | Every facet |
 
 A-la-carte list prices: Search EUR 9, Knowledge EUR 15, Feeds EUR 19,

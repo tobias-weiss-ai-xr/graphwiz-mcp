@@ -2,60 +2,79 @@
 
 A cut is a preset bundle of facets. Five cuts cover the common shapes of
 work, and a-la-carte list prices exist for teams that want to assemble
-their own combination. One key, one endpoint, any mix.
+their own combination. One key, one endpoint, any mix. A keyless teaser
+sits in front of the five cuts and needs no key at all.
 
 - Endpoint: `https://graphwiz.ai/mcp`
 - Auth: header only, `Authorization: Bearer gw_live_YOUR_KEY`
 
+The cut mapping below is the published copy of the audit in
+[docs/audit/gw-offerings-r1-cut-mapping.md](docs/audit/gw-offerings-r1-cut-mapping.md),
+which is the single source of truth for cut claims. If the two ever
+disagree, the audit wins and this page is the bug.
+
 ## The five cuts
 
-| Cut | Price | Facets included | Notes |
-| --- | --- | --- | --- |
-| Free | EUR 0 | Search, `article`, Receipts demo mode | Daily caps apply |
-| Dev | EUR 9/mo | Search | Single-facet entry cut (`web_search`, `web_fetch`), daily caps apply |
-| Builder | EUR 19/mo | Search + Knowledge | Day-to-day research and lookup |
-| Receipts | EUR 79/mo | Knowledge + Intel Feeds + Receipts + Supplier | Evidence work, feed deltas, exploitability lookups, supplier exposure |
-| Full Brilliant | EUR 149/mo | All facets | Highest caps of any cut |
+| Cut | Price | Facets included | Named tools | Notes |
+| --- | --- | --- | --- | --- |
+| Free | EUR 0 | Search | `web_search`, `web_fetch`, `article` | Daily caps apply, reset each UTC day |
+| Dev | EUR 9/mo | Search + Knowledge + Intel Feeds | `web_search`, `web_fetch`, `cve_lookup`, `article`, `kev_browse`, `feed_since` | CVE and KEV lookups at the entry price, `kg_search` not included |
+| Builder | EUR 19/mo | Search + Knowledge | `web_search`, `web_fetch`, `kg_search`, `cve_lookup`, `article` | Day-to-day research and lookup, adds the graph tool |
+| Receipts | EUR 79/mo | Search + Knowledge + Intel Feeds + Receipts + Supplier | `web_search`, `web_fetch`, `kg_search`, `cve_lookup`, `article`, `kev_browse`, `feed_since`, `vex_lookup`, `supplier-exposure` | Evidence work, feed deltas, exploitability lookups, supplier exposure |
+| Full Brilliant | EUR 149/mo | All five facets | `web_search`, `web_fetch`, `kg_search`, `cve_lookup`, `article`, `kev_browse`, `feed_since`, `vex_lookup`, `supplier-exposure` | Highest caps of any cut |
+
+### Keyless, no key
+
+No key, no signup, no `Authorization` header. An anonymous caller is served
+on the Search facet under the keyless teaser: 20 requests per hashed IP per
+UTC day, 5 requests per minute with a burst of 3, and Search only. Nothing
+persists until an email key is added, which moves the caller onto the Free
+cut and raises the caps.
 
 ### Free, EUR 0
 
-Search facet, the free `article` tool, and Receipts in demo mode. The demo
-mode returns real envelope shapes for a small number of calls so you can
-inspect the format before buying. Daily caps apply, and they reset each UTC
-day. This cut is the right place to check that your harness connects and
-that the receipt format fits your pipeline.
+The Search facet, plus the free `article` tool. Tools: `web_search`,
+`web_fetch`, and `article`. Daily caps apply, and they reset each UTC day.
+There is no Receipts facet on this cut, so `vex_lookup` is not callable;
+what you can inspect for free is the receipt envelope itself, because every
+call returns one. This cut is the right place to check that your harness
+connects and that the receipt format fits your pipeline.
 
 ### Dev, EUR 9/mo
 
-Search only, which makes it the single-facet entry cut. Tools:
-`web_search` and `web_fetch`, plus the free `article` tool that every cut
-carries. Daily caps apply and reset each UTC day. Nothing else is included,
-so `kg_search`, `cve_lookup`, `kev_browse`, `feed_since`, `vex_lookup`, and
-`supplier-exposure` stay closed until you move up a cut.
+Search, Knowledge lookups, and Intel Feeds at the entry price. Tools:
+`web_search`, `web_fetch`, `cve_lookup`, `article`, `kev_browse`, and
+`feed_since`. That is the CVE and KEV pair in one cut: `cve_lookup` returns
+the advisory record behind a CVE id, `kev_browse` says whether it sits in
+the exploited catalog, and `feed_since` gives you the delta since your last
+check. Caps apply on each facet the cut carries.
 
-The keyless path sits in front of this cut and needs no key at all: an
-anonymous visitor without a key gets 20 keyless requests per day on the
-Search facet, free. Add an email key when you want that usage to persist
-and the caps to rise.
+One Knowledge tool stays closed here, and it is the one people ask about:
+`kg_search` is never free and starts at Builder. A Dev key calling
+`kg_search` gets the error that names the missing facet. `vex_lookup` and
+`supplier-exposure` also stay closed until you move up to Receipts.
 
 ### Builder, EUR 19/mo
 
 Search plus Knowledge. That covers `web_search`, `web_fetch`, `kg_search`,
-`cve_lookup`, and the free `article` tool. Use it when the questions are
-mostly "find the source" and "what do we already know about this".
+`cve_lookup`, and the free `article` tool. Builder is the cut that adds
+`kg_search`, the graph tool, which is the whole delta over Dev. Use it when
+the questions are mostly "find the source" and "what do we already know
+about this".
 
 ### Receipts, EUR 79/mo
 
-Knowledge plus Intel Feeds plus Receipts plus Supplier, and Search is not
-part of this cut. Tools: `kg_search`, `cve_lookup`, `article`, `kev_browse`,
-`feed_since`, `vex_lookup`, `supplier-exposure`. Use it when the output has
-to hold up in a review: a verdict, the advisory record behind it, the
-exploitability statement that closes it, and the supplier exposure that
-sits in someone else's stack.
+Search plus Knowledge plus Intel Feeds plus Receipts plus Supplier. Tools:
+`web_search`, `web_fetch`, `kg_search`, `cve_lookup`, `article`,
+`kev_browse`, `feed_since`, `vex_lookup`, `supplier-exposure`. Search is
+part of this cut, so a receipts workflow finds its own sources instead of
+switching keys. Use it when the output has to hold up in a review: a
+verdict, the advisory record behind it, the exploitability statement that
+closes it, and the supplier exposure that sits in someone else's stack.
 
 ### Full Brilliant, EUR 149/mo
 
-All facets with the highest caps of any cut. Every documented tool is
+All five facets with the highest caps of any cut. Every documented tool is
 available: `web_search`, `web_fetch`, `kg_search`, `cve_lookup`, `article`,
 `kev_browse`, `feed_since`, `vex_lookup`, `supplier-exposure`.
 
@@ -76,6 +95,17 @@ exception worth naming: there is no standalone price for it, because
 `supplier-exposure` ships with the Receipts and Full Brilliant cuts. If a
 cut already matches your mix, the cut is the simpler choice, because it also
 carries the combined caps.
+
+## Watch and bundles (planned)
+
+Watch and Evidence bundles are planned, not sold. They are registered as
+facets, but no cut entitles them today: no key lists `watch_add`,
+`watch_list`, `watch_delete`, `alerts_since`, `bundle_create`, `bundle_get`,
+or `bundle_verify`. The gateway wiring behind them is deferred, and until
+that decision lands they are not part of any cut on this page and not
+available now. The design intent and the tool list are in
+[facets.md](facets.md); when the wiring lands, this page gets the cut
+mapping.
 
 ## Upgrading, downgrading, mixing
 
@@ -100,5 +130,7 @@ channel, and it is also where access requests are coordinated.
 ## See also
 
 - [facets.md](facets.md): the tool list per facet with argument sketches
+- [docs/audit/gw-offerings-r1-cut-mapping.md](docs/audit/gw-offerings-r1-cut-mapping.md):
+  the cut-mapping audit and the single source of truth for the table above
 - [receipts.md](receipts.md): what every call returns
 - `https://graphwiz.ai/receipts`: live provider receipts
